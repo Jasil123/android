@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Android Programming - Exam Prep 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0f;--surface:#12121a;--card:#1a1a2e;--border:#2a2a3e;--accent:#6c5ce7;--accent2:#a855f7;--green:#10b981;--yellow:#f59e0b;--red:#ef4444;--blue:#3b82f6;--text:#e2e8f0;--muted:#94a3b8;--dim:#64748b}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+.top-bar{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,15,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;justify-content:space-between}
+.top-bar h1{font-size:18px;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.top-bar .timer{font-size:13px;color:var(--yellow);font-weight:600}
+.sidebar{position:fixed;left:0;top:56px;bottom:0;width:260px;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;z-index:50;transition:transform .3s}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+.sidebar .nav-section{padding:16px 12px 8px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--dim)}
+.sidebar a{display:flex;align-items:center;gap:8px;padding:8px 16px;font-size:13px;color:var(--muted);text-decoration:none;border-radius:6px;margin:2px 8px;transition:all .2s}
+.sidebar a:hover,.sidebar a.active{background:rgba(108,92,231,.15);color:var(--accent)}
+.sidebar a .badge{margin-left:auto;font-size:10px;padding:2px 6px;border-radius:10px;font-weight:600}
+.badge-hot{background:rgba(239,68,68,.2);color:var(--red)}
+.badge-med{background:rgba(245,158,11,.2);color:var(--yellow)}
+.badge-ok{background:rgba(16,185,129,.2);color:var(--green)}
+.main{margin-left:260px;margin-top:56px;padding:32px;max-width:900px}
+.hero{text-align:center;padding:48px 24px;margin-bottom:40px;background:linear-gradient(135deg,rgba(108,92,231,.1),rgba(168,85,247,.05));border:1px solid var(--border);border-radius:16px}
+.hero h2{font-size:32px;font-weight:800;margin-bottom:8px;background:linear-gradient(135deg,#fff,var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);font-size:14px}
+.progress-bar{margin-top:20px;background:var(--bg);border-radius:8px;height:8px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:8px;transition:width .5s}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center}
+.stat-card .num{font-size:28px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-card .label{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+section{margin-bottom:40px}
+section>.section-title{font-size:22px;font-weight:700;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--border);display:flex;align-items:center;gap:8px}
+.module-tag{font-size:10px;padding:3px 8px;border-radius:6px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.m1{background:rgba(59,130,246,.15);color:var(--blue)}
+.m2{background:rgba(16,185,129,.15);color:var(--green)}
+.m3{background:rgba(245,158,11,.15);color:var(--yellow)}
+.m4{background:rgba(239,68,68,.15);color:var(--red)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:12px;overflow:hidden;transition:border-color .2s}
+.card:hover{border-color:var(--accent)}
+.card-header{padding:16px 20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none}
+.card-header h3{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.card-header .arrow{transition:transform .3s;color:var(--dim);font-size:12px}
+.card.open .arrow{transform:rotate(180deg)}
+.card-body{padding:0 20px 16px;display:none;font-size:13px;color:var(--muted);line-height:1.8}
+.card.open .card-body{display:block}
+.card-body code{background:rgba(108,92,231,.15);color:var(--accent);padding:2px 6px;border-radius:4px;font-size:12px;font-family:'Courier New',monospace}
+.card-body pre{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;margin:8px 0;overflow-x:auto;font-size:12px;line-height:1.6;font-family:'Courier New',monospace;color:var(--green)}
+.card-body ul{padding-left:20px;margin:8px 0}
+.card-body li{margin:4px 0}
+.card-body strong{color:var(--text)}
+.freq{display:inline-flex;align-items:center;gap:4px;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:700}
+.freq-5{background:rgba(239,68,68,.2);color:var(--red)}
+.freq-4{background:rgba(245,158,11,.2);color:var(--yellow)}
+.freq-3{background:rgba(59,130,246,.2);color:var(--blue)}
+.freq-2{background:rgba(16,185,129,.2);color:var(--green)}
+.pyq-table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+.pyq-table th{background:var(--card);padding:10px 12px;text-align:left;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--dim);border-bottom:2px solid var(--border)}
+.pyq-table td{padding:10px 12px;border-bottom:1px solid var(--border)}
+.pyq-table tr:hover td{background:rgba(108,92,231,.05)}
+.year-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 2px}
+.y21{background:var(--green)}.y22{background:var(--blue)}.y23{background:var(--yellow)}.y24{background:var(--accent)}.y25{background:var(--red)}
+.check-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid rgba(42,42,62,.5)}
+.check-item input[type=checkbox]{accent-color:var(--accent);margin-top:3px;width:16px;height:16px;cursor:pointer}
+.check-item label{cursor:pointer;font-size:13px}
+.check-item.done label{text-decoration:line-through;color:var(--dim)}
+.tab-bar{display:flex;gap:4px;margin-bottom:16px;flex-wrap:wrap}
+.tab-btn{padding:6px 14px;font-size:12px;font-weight:600;border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:8px;cursor:pointer;transition:all .2s}
+.tab-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.search-box{width:100%;padding:10px 16px;background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;margin-bottom:20px;outline:none;transition:border-color .2s}
+.search-box:focus{border-color:var(--accent)}
+.tip-box{background:linear-gradient(135deg,rgba(108,92,231,.1),rgba(168,85,247,.05));border:1px solid rgba(108,92,231,.3);border-radius:10px;padding:16px;margin:12px 0;font-size:13px}
+.tip-box strong{color:var(--accent)}
+@media(max-width:768px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0;padding:16px}.stats{grid-template-columns:repeat(2,1fr)}.hero h2{font-size:24px}.menu-toggle{display:block!important}}
+.menu-toggle{display:none;background:none;border:none;color:var(--text);font-size:20px;cursor:pointer}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40}
+.overlay.show{display:block}
+.predict-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:10px;display:flex;align-items:flex-start;gap:12px;transition:border-color .2s}
+.predict-card:hover{border-color:var(--accent)}
+.predict-pct{min-width:52px;text-align:center;padding:6px 0;border-radius:8px;font-size:14px;font-weight:800}
+.pct-95{background:rgba(239,68,68,.2);color:var(--red)}
+.pct-85{background:rgba(245,158,11,.2);color:var(--yellow)}
+.pct-70{background:rgba(59,130,246,.2);color:var(--blue)}
+.pct-60{background:rgba(16,185,129,.2);color:var(--green)}
+.predict-info h4{font-size:14px;font-weight:600;margin-bottom:2px}
+.predict-info p{font-size:11px;color:var(--dim);line-height:1.5}
+.predict-info .reason{font-size:11px;color:var(--muted);font-style:italic;margin-top:3px}
+.predict-section-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--dim);margin:20px 0 10px;padding:8px 0;border-bottom:1px dashed var(--border)}
+.predict-hero{background:linear-gradient(135deg,rgba(239,68,68,.08),rgba(245,158,11,.06),rgba(108,92,231,.08));border:1px solid rgba(239,68,68,.2);border-radius:14px;padding:20px;margin-bottom:24px;text-align:center}
+.predict-hero h3{font-size:18px;font-weight:700;margin-bottom:6px;color:var(--red)}
+.predict-hero p{font-size:12px;color:var(--muted)}
+
+/* DIAGRAM STYLES */
+.diag-container{margin:20px 0;padding:20px;background:rgba(0,0,0,0.2);border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.stack-layer{width:100%;max-width:400px;padding:12px;text-align:center;border-radius:8px;font-weight:700;font-size:12px;box-shadow:0 4px 0 rgba(0,0,0,0.3);position:relative;transition:transform 0.2s}
+.stack-layer:hover{transform:translateY(-2px)}
+.l5{background:var(--red);color:#fff;z-index:5}
+.l4{background:var(--yellow);color:#000;z-index:4}
+.l3{background:var(--accent);color:#fff;z-index:3}
+.l2{background:var(--blue);color:#fff;z-index:2}
+.l1{background:var(--green);color:#fff;z-index:1}
+.stack-sub{font-size:10px;font-weight:400;opacity:0.9;display:block;margin-top:4px}
+
+.flow-node{padding:10px 18px;background:var(--card);border:2px solid var(--accent);border-radius:20px;font-size:11px;font-weight:700;color:var(--text);text-align:center;min-width:120px;position:relative}
+.flow-arrow{width:2px;height:20px;background:var(--dim);position:relative}
+.flow-arrow::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-top:5px solid var(--dim)}
+
+.bridge-container{display:flex;align-items:center;gap:15px;width:100%;justify-content:center;margin:15px 0}
+.bridge-box{padding:15px;background:var(--card);border:1px solid var(--border);border-radius:10px;text-align:center;flex:1;max-width:120px}
+.bridge-link{height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));flex:1;max-width:60px;position:relative}
+.bridge-label{background:var(--accent);color:#fff;padding:4px 8px;border-radius:4px;font-size:10px;font-weight:700}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+<button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+<h1>📱 Android Programming — Exam Crasher</h1>
+<div class="timer" id="timer"></div>
+</div>
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<nav class="sidebar" id="sidebar">
+<div class="nav-section">📊 EXAM CRASHER</div>
+<a href="#view-dashboard" class="tab-link active">Dashboard & Analysis</a>
+<a href="#view-pyq" class="tab-link">Previous Questions</a>
+<a href="#view-master-qa" class="tab-link" style="background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.2);margin-top:10px;font-weight:700;color:#ffd700">🏆 Master Q&A (Exam Special)</a>
+<div class="nav-section">👨‍🏫 CLASSROOM (LEARN EASY)</div>
+<a href="#view-m1" class="tab-link">📘 Module 1: Architecture</a>
+<a href="#view-m2" class="tab-link">📙 Module 2: DB & Intents</a>
+<a href="#view-m3" class="tab-link">📗 Module 3: UI & Layouts</a>
+<a href="#view-m4" class="tab-link">📕 Module 4: Menus & Frag</a>
+</nav>
+
+<main class="main">
+<!-- ALL BEST QUESTIONS AND ANSWERS SECTION -->
+<div id="view-master-qa" class="tab-content">
+<div class="hero" style="background:linear-gradient(135deg,rgba(255,215,0,0.1),rgba(255,165,0,0.05));border-color:rgba(255,215,0,0.3)">
+<h2 style="background:linear-gradient(135deg,#fff,#ffd700);-webkit-background-clip:text;-webkit-text-fill-color:transparent">🎓 The Complete Exam Master Guide</h2>
+<p>Module 1 to 4 • Point-wise Learning • Easy Memory Tricks • Diagrams Included</p>
+</div>
+
+<div class="tip-box" style="border-color:#ffd700">
+<strong>👨‍🏫 Teacher's Final Brief:</strong> This is your "Cheat Sheet" (but legal!). I have condensed all 4 modules into the most likely exam questions. If you read this top-to-bottom, you are ready. <strong>Pay attention to the "Memory Keys" in bold!</strong>
+</div>
+
+<!-- ==========================================
+     MODULE 1: ARCHITECTURE & FUNDAMENTALS
+     ========================================== -->
+<div class="predict-section-label">🏗️ MODULE 1: THE FOUNDATION</div>
+
+<div class="card open"><div class="card-header" onclick="toggle(this)"><h3>1. Detailed Android Software Stack (5 Layers)</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>Teacher's Diagram:</strong>
+<div class="diag-container">
+    <div class="stack-layer l5">APPLICATIONS <span class="stack-sub">Browser, Contacts, Games, Your App</span></div>
+    <div class="stack-layer l4">APPLICATION FRAMEWORK <span class="stack-sub">Activity/Window/Resource Managers</span></div>
+    <div class="stack-layer l3">ANDROID RUNTIME <span class="stack-sub">Dalvik VM (DVM) + Core Java Libraries</span></div>
+    <div class="stack-layer l2">NATIVE LIBRARIES <span class="stack-sub">SQLite, WebKit, OpenGL, FreeType, SSL</span></div>
+    <div class="stack-layer l1">LINUX KERNEL <span class="stack-sub">Display, WiFi, Camera, Audio Drivers</span></div>
+</div>
+<br>
+<strong>Key Memory Points:</strong>
+<ul>
+<li><b>Linux Kernel:</b> Manages hardware, memory, and processes. It's the "Hardware Bridge".</li>
+<li><b>Native Libs:</b> Written in C/C++. <b>SQLite</b> (Database), <b>WebKit</b> (Browser Engine), <b>OpenGL</b> (3D Graphics).</li>
+<li><b>Dalvik VM:</b> Specialized JVM for mobile. Runs <b>.dex</b> files (Dalvik Executables).</li>
+<li><b>App Framework:</b> Provides the APIs that we use (Activity, Intent, etc.).</li>
+</ul>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>2. The Activity Lifecycle (7 Methods)</h3><span class="arrow">▼</span></div><div class="card-body">
+This is a 100% guaranteed exam question.
+<br><br>
+<strong>The Lifecycle Flow:</strong>
+<div class="diag-container">
+    <div class="flow-node" style="border-color:var(--green)">onCreate()</div>
+    <div class="flow-arrow"></div>
+    <div class="flow-node" style="border-color:var(--blue)">onStart()</div>
+    <div class="flow-arrow"></div>
+    <div class="flow-node" style="border-color:var(--accent); background:rgba(108,92,231,0.2)">onResume() <br><small>(Activity Running)</small></div>
+    <div class="flow-arrow"></div>
+    <div class="flow-node" style="border-color:var(--yellow)">onPause()</div>
+    <div class="flow-arrow"></div>
+    <div class="flow-node" style="border-color:var(--dim)">onStop()</div>
+    <div class="flow-arrow"></div>
+    <div class="flow-node" style="border-color:var(--red)">onDestroy()</div>
+</div>
+<br>
+<strong>The Methods:</strong>
+<ol>
+<li><b>onCreate():</b> First call. Setup UI here.</li>
+<li><b>onStart():</b> Activity becomes visible.</li>
+<li><b>onResume():</b> User can finally interact (Foreground).</li>
+<li><b>onPause():</b> Another app is covering (e.g., a phone call).</li>
+<li><b>onStop():</b> Activity is hidden.</li>
+<li><b>onRestart():</b> Coming back from "Stop".</li>
+<li><b>onDestroy():</b> Activity is being killed by system.</li>
+</ol>
+<div class="tip-box">
+<b>Memory Trick:</b> <b>C</b>reate -> <b>S</b>tart -> <b>R</b>esume (The "Up" phase). <br><b>P</b>ause -> <b>S</b>top -> <b>D</b>estroy (The "Down" phase).
+</div>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>3. Android Application Structure (Key Folders)</h3><span class="arrow">▼</span></div><div class="card-body">
+<ul>
+<li><b>AndroidManifest.xml:</b> The "ID Card" of the app. Lists all activities and permissions.</li>
+<li><b>src/:</b> Contains your <b>.java</b> source code.</li>
+<li><b>res/layout/:</b> Your <b>XML</b> design files.</li>
+<li><b>res/values/:</b> Strings, colors, and styles.</li>
+<li><b>assets/:</b> Raw files (like custom fonts or data files).</li>
+<li><b>gen/ (R.java):</b> Auto-generated IDs for resources. <b>Never touch this!</b></li>
+</ul>
+</div></div>
+
+<!-- ==========================================
+     MODULE 2: RESOURCES, DB & INTENTS
+     ========================================== -->
+<div class="predict-section-label">✉️ MODULE 2: INTER-PROCESS & DATA</div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>4. Android Resources & The "R" File</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>Concept:</strong> Resources are external files (images, strings) bound to your app.
+<ul>
+<li><b>Indirection:</b> Instead of hardcoding "Hello", we use <code>R.string.hello</code>. This allows easy <b>Translation/Localization</b>.</li>
+<li><b>R.java:</b> A final class that maps resource names to <b>Hexadecimal IDs</b> (e.g., 0x7f040001).</li>
+<li><b>Reference Syntax:</b> 
+    <ul>
+    <li>In Java: <code>R.layout.main</code></li>
+    <li>In XML: <code>@layout/main</code></li>
+    </ul>
+</li>
+<li><b>Special Resources:</b> <b>Plurals</b> (for "1 egg" vs "5 eggs") and <b>9-Patch Images</b> (stretchable buttons).</li>
+</ul>
+</div></div>
+
+<div class="card open"><div class="card-header" onclick="toggle(this)"><h3>5. Intents: Explicit vs Implicit (Detailed)</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>1. Explicit Intent:</strong> Calls a specific class by name.
+<br><em>Example:</em> "Open my ProfileActivity".
+<br><code>Intent i = new Intent(this, Profile.class);</code>
+
+<br><br>
+<strong>2. Implicit Intent:</strong> Requests an "Action" without knowing which app will do it.
+<br><em>Example:</em> "Show this URL in a browser".
+<br><code>Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("http://google.com"));</code>
+
+<br><br>
+<strong>Intent Components:</strong>
+<ul>
+<li><b>Action:</b> What to do (VIEW, CALL, DIAL).</li>
+<li><b>Data:</b> URI of data (tel:555, http://...).</li>
+<li><b>Extras:</b> Key-Value pairs (Bundles) passed between screens.</li>
+<li><b>Category:</b> Extra info (e.g., LAUNCHER).</li>
+</ul>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>6. Content Providers & Cursors</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>Content Provider:</strong> A mechanism to share data between apps securely.
+<div class="bridge-container">
+    <div class="bridge-box">App A</div>
+    <div class="bridge-link"></div>
+    <div class="bridge-label">Content Provider</div>
+    <div class="bridge-link"></div>
+    <div class="bridge-box">SQLite DB</div>
+</div>
+<ul>
+<li><b>URIs:</b> Access data via <code>content://authority/path/id</code>.</li>
+<li><b>CRUD:</b> Supports Create, Read, Update, Delete.</li>
+<li><b>Cursor:</b> A pointer to the result set (rows/columns) from a database. 
+    <ul>
+    <li>Use <code>moveToFirst()</code> to start.</li>
+    <li>Use <code>getColumnIndex()</code> to find data.</li>
+    </ul>
+</li>
+</ul>
+</div></div>
+
+<!-- ==========================================
+     MODULE 3: UI, LAYOUTS & ADAPTERS
+     ========================================== -->
+<div class="predict-section-label">🎨 MODULE 3: THE VISUALS</div>
+
+<div class="card open"><div class="card-header" onclick="toggle(this)"><h3>7. Layout Managers Comparison (The Big 5)</h3><span class="arrow">▼</span></div><div class="card-body">
+<table style="width:100%; border-collapse:collapse; font-size:12px">
+<tr style="background:#2a2a3e"><th>Layout</th><th>Behavior</th><th>Best For...</th></tr>
+<tr><td><b>LinearLayout</b></td><td>Linear (Vertical/Horizontal)</td><td>Simple menus/lists</td></tr>
+<tr><td><b>RelativeLayout</b></td><td>Position relative to others</td><td>Complex, overlapping UI</td></tr>
+<tr><td><b>TableLayout</b></td><td>Rows and Columns</td><td>Registration forms</td></tr>
+<tr><td><b>FrameLayout</b></td><td>Stacked (one on top of other)</td><td>Switching Fragments</td></tr>
+<tr><td><b>GridLayout</b></td><td>Flexible Grid (cell span)</td><td>Calculators/Keypads</td></tr>
+</table>
+<br>
+<strong>Attributes to Remember:</strong>
+<ul>
+<li><code>layout_width/height</code>: <b>match_parent</b> (fill) or <b>wrap_content</b> (shrink to fit).</li>
+<li><code>orientation</code>: only for LinearLayout (vertical/horizontal).</li>
+<li><code>gravity</code>: alignment of content <b>inside</b> the view.</li>
+</ul>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>8. Common Controls & Button Types</h3><span class="arrow">▼</span></div><div class="card-body">
+<ul>
+<li><b>TextView:</b> Static label.</li>
+<li><b>EditText:</b> Input box (use <code>inputType="password"</code>).</li>
+<li><b>AutoCompleteTextView:</b> Shows suggestions as you type.</li>
+<li><b>ToggleButton:</b> ON/OFF switch (like WiFi toggle).</li>
+<li><b>CheckBox:</b> Multi-select options.</li>
+<li><b>RadioButton:</b> Single-select (must be inside a <b>RadioGroup</b>).</li>
+<li><b>ImageView:</b> Displays images from <code>res/drawable</code>.</li>
+</ul>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>9. Adapters & Collection Views</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>The Adapter Pattern:</strong>
+<div class="bridge-container">
+    <div class="bridge-box" style="border-color:var(--yellow)">Data (Array)</div>
+    <div class="bridge-link"></div>
+    <div class="bridge-label" style="background:var(--yellow); color:#000">ADAPTER</div>
+    <div class="bridge-link"></div>
+    <div class="bridge-box" style="border-color:var(--yellow)">UI (ListView)</div>
+</div>
+<ul>
+<li><b>ArrayAdapter:</b> For simple <code>String[]</code> arrays.</li>
+<li><b>SimpleCursorAdapter:</b> For data from SQLite/ContentProviders.</li>
+<li><b>ListView:</b> Vertical scrolling list.</li>
+<li><b>GridView:</b> 2D scrollable grid.</li>
+<li><b>Spinner:</b> The "Drop-down" menu.</li>
+<li><b>Gallery:</b> Horizontal scrolling (Images).</li>
+</ul>
+</div></div>
+
+<!-- ==========================================
+     MODULE 4: ADVANCED TOPICS (FRAGMENTS/MENUS)
+     ========================================== -->
+<div class="predict-section-label">🧩 MODULE 4: ARCHITECTURAL UI</div>
+
+<div class="card open"><div class="card-header" onclick="toggle(this)"><h3>10. Fragments: The "Mini-Activities"</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>Why Fragments?</strong> To support different screen sizes (Tablets vs Phones).
+<br><br>
+<strong>Key Concepts:</strong>
+<ul>
+<li><b>Modularity:</b> One fragment can be reused in multiple activities.</li>
+<li><b>Transaction:</b> Use <code>FragmentManager</code> to <b>add()</b>, <b>replace()</b>, or <b>remove()</b> fragments.</li>
+<li><b>BackStack:</b> Allows user to press "Back" to go to the previous fragment.</li>
+<li><b>Lifecycle Extras:</b> <code>onAttach()</code>, <code>onCreateView()</code> (Inflate UI), <code>onDetach()</code>.</li>
+</ul>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>11. Menus in Android (3 Types)</h3><span class="arrow">▼</span></div><div class="card-body">
+<ol>
+<li><b>Options Menu:</b> Primary collection of items. Created in <code>onCreateOptionsMenu()</code>.</li>
+<li><b>Context Menu:</b> Floating menu on <b>Long Press</b> of a view.</li>
+<li><b>Popup Menu:</b> Anchored to a specific view (e.g., clicking a button shows a small menu).</li>
+</ol>
+<strong>Key Methods:</strong>
+<ul>
+<li><code>inflater.inflate(R.menu.main_menu, menu)</code>: To load menu from XML.</li>
+<li><code>onOptionsItemSelected()</code>: To handle clicks.</li>
+</ul>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>12. Action Bar & Dialogs</h3><span class="arrow">▼</span></div><div class="card-body">
+<ul>
+<li><b>ActionBar:</b> The top title bar. Supports <b>Tabs</b> and <b>Search</b>.</li>
+<li><b>Toast:</b> A transient message that "pops up" and disappears (non-interactive).</li>
+<li><b>Dialogs:</b> Small windows that require user interaction (e.g., <code>AlertDialog</code>). <b>Note:</b> Dialogs in Android are <b>Asynchronous</b> (code keeps running).</li>
+<li><b>DialogFragment:</b> The modern way to show dialogs (stays alive during screen rotation).</li>
+</ul>
+</div></div>
+
+<!-- FINAL EXAM CHEAT SHEET -->
+<div class="predict-section-label">🔥 2-MINUTE REVISION (VIVA QUESTIONS)</div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>Bonus: Rapid Fire Definitions</h3><span class="arrow">▼</span></div><div class="card-body">
+<ul>
+<li><b>APK:</b> Android Package Kit (The compiled app).</li>
+<li><b>ADB:</b> Android Debug Bridge (Tool to talk to the emulator).</li>
+<li><b>AVD:</b> Android Virtual Device (The Emulator itself).</li>
+<li><b>DEX:</b> Dalvik Executable (Optimized code for Android).</li>
+<li><b>Sandboxing:</b> Every app runs in its own process/DVM for security.</li>
+<li><b>Bundle:</b> A map used to pass data between activities.</li>
+</ul>
+</div></div>
+
+<div class="tip-box" style="text-align:center; background:rgba(255,215,0,0.1); border-color:#ffd700">
+<strong>🚀 TEACHER'S FINAL TIP:</strong> Tomorrow, focus on the <b>Software Stack</b> and <b>Activity Lifecycle</b> diagrams. They are high-mark questions. <br><strong>You have studied everything. Go win!</strong>
+</div>
+
+</div> <!-- close view-master-qa -->
+
+<div id="view-dashboard" class="tab-content active">
+
+<div class="hero" id="hero">
+<h2>2-Day Android Exam Crasher 🚀</h2>
+<p>BCA 6th Sem • All 4 Modules • 5 Years PYQ Analysis • Smart Study Mode</p>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<p style="margin-top:8px;font-size:12px;color:var(--dim)"><span id="progressText">0</span>% topics completed</p>
+<div class="stats">
+<div class="stat-card"><div class="num">4</div><div class="label">Modules</div></div>
+<div class="stat-card"><div class="num">65+</div><div class="label">PYQ Topics</div></div>
+<div class="stat-card"><div class="num">5</div><div class="label">Year Papers</div></div>
+<div class="stat-card"><div class="num" id="countdown">2</div><div class="label">Days Left</div></div>
+</div>
+</div>
+
+<!-- 2026 PREDICTIONS -->
+<section id="predictions">
+<div class="section-title">🔮 AI-Predicted Questions for 2026 Exam</div>
+
+<div class="predict-hero">
+<h3>⚡ Pattern-Based Prediction Analysis</h3>
+<p>Based on 5-year question pattern analysis (2021–2025): topic frequency, recency, alternating patterns, and section distribution</p>
+</div>
+
+<div class="predict-section-label">📝 Section A — Short Answer (10-13 Questions Expected) — Almost Guaranteed</div>
+
+<div class="predict-card"><div class="predict-pct pct-95">95%</div><div class="predict-info"><h4>What is DVM / Dalvik VM?</h4><p>Asked 2022, 2024, 2025 • Core concept asked every year in different forms</p><p class="reason">📊 3 consecutive recent years + fundamental topic = near certain</p></div></div>
+
+<div class="predict-card"><div class="predict-pct pct-95">95%</div><div class="predict-info"><h4>What is Fragment in Android?</h4><p>Asked ALL 5 years (2021-2025) in Section A or B</p><p class="reason">📊 Perfect 5/5 streak, never skipped</p></div></div>
+
+<div class="predict-card"><div class="predict-pct pct-90">90%</div><div class="predict-info"><h4>What is an Emulator / AVD?</h4><p>Asked 2022, 2023, 2025 • Fundamental tool question</p><p class="reason">📊 Asked in 2025, strong recent trend + always 1-2 tool questions appear</p></div></div>
+
+<div class="predict-card"><div class="predict-pct pct-85">85%</div><div class="predict-info"><h4>What is an Activity?</h4><p>Asked 2022, 2024 • Skipped 2025 so DUE FOR COMEBACK</p><p class="reason">📊 Alternating pattern — skipped last year means likely this year</p></div></div>
+
+<div class="predict-card"><div class="predict-pct pct-85">85%</div><div class="predict-info"><h4>What is Implicit/Explicit Intent?</h4><p>Asked ALL 5 years in Section A or B</p><p class="reason">📊 Perfect streak — question phrasing may change but topic is guaranteed</p></div></div>
+
+<div class="predict-card"><div class="predict-pct pct-85">85%</div><div class="predict-info"><h4>What is Content Provider?</h4><p>Asked 2021, 2023, 2024 • Skipped 2025 = DUE</p><p class="reason">📊 Alternating pattern + core Module 2 concept</p></div></div>
+
+<div class="predict-card"><div class="predict-pct pct-85">85%</div><div class="predict-info"><h4>What is Toast?</h4><p>Asked 2022, 2023, 2024 • Skipped 2025 = DUE</p><p class="reason">📊 3-year streak then skipped — very likely to return</p></div></div>
+
+<div class="predict-card"><div class="predict-pct pct-80">80%</div><div class="predict-info"><h4>What is Shared Preferences?</h4><p>Asked 2021, 2023, 2024 • Skipped 2025</p><p class="reason">📊 Every other year pattern + core data storage topic</p></div></div>
+
+<div class="predict-card"><div class="predict-pct pct-80">80%</div><div class="predict-info"><h4>What is OHA?</h4><p>Asked 2024, 2025 • Recent 2-year streak</p><p class="reason">📊 Trending recent favorite of examiners</p></div></div>
+
+<div class="predict-card"><div class="predict-pct pct-75">75%</div><div class="predict-info"><h4>What is GridView / GridLayout?</h4><p>Asked 2024, 2025 • New trending topic</p><p class="reason">📊 2-year recent streak, examiners exploring Module 3 topics</p></div></div>
+
+<div class="predict-card"><div class="predict-pct pct-70">70%</div><div class="predict-info"><h4>What is AndroidManifest.xml?</h4><p>Asked 2022, 2024 • Alternates every 2 years</p><p class="reason">📊 Due for return based on 2-year gap pattern</p></div></div>
+
+<div class="predict-card"><div class="predict-pct pct-70">70%</div><div class="predict-info"><h4>What is SQLite / SQLiteOpenHelper?</h4><p>Asked 2021, 2022, 2023 • Skipped 2024-2025</p><p class="reason">📊 2-year gap = overdue for return in short answer form</p></div></div>
+
+<div class="predict-card"><div class="predict-pct pct-60">60%</div><div class="predict-info"><h4>What is Service? / What is ADT?</h4><p>Service asked only 2024, ADT asked 2022, 2024</p><p class="reason">📊 Less frequent but fills the remaining slots</p></div></div>
+
+<div class="predict-section-label">📝 Section B — Short Essay (7 Questions Expected)</div>
+
+<div class="predict-card"><div class="predict-pct pct-95">95%</div><div class="predict-info"><h4>Explain Intent in detail with example</h4><p>Asked EVERY YEAR in Section B or as combined A+B topic</p><p class="reason">📊 The most consistently asked Section B topic — absolute must-prepare</p></div></div>
+
+<div class="predict-card"><div class="predict-pct pct-90">90%</div><div class="predict-info"><h4>Explain Fragment Lifecycle</h4><p>Asked in some form every year (2021-2025)</p><p class="reason">📊 Perfect 5/5 streak. Could appear in B or C section</p></div></div>
+
+<div class="predict-card"><div class="predict-pct pct-90">90%</div><div class="predict-info"><h4>Explain Spinner with syntax/example</h4><p>Asked 2021, 2022, 2024, 2025 (4/5 years!)</p><p class="reason">📊 Examiner favorite — always asked as short essay with code</p></div></div>
+
+<div class="predict-card"><div class="predict-pct pct-85">85%</div><div class="predict-info"><h4>Explain SQLite / Cursor with example</h4><p>Asked 2021, 2022, 2023, 2024 • Skipped 2025 = DUE</p><p class="reason">📊 4-year streak then gap — strong comeback expected</p></div></div>
+
+<div class="predict-card"><div class="predict-pct pct-85">85%</div><div class="predict-info"><h4>Explain Content Providers</h4><p>Asked 2021, 2023, 2024 as short essay</p><p class="reason">📊 Core Module 2 topic, appears every other year</p></div></div>
+
+<div class="predict-card"><div class="predict-pct pct-80">80%</div><div class="predict-info"><h4>Explain Pending Intent with use</h4><p>Asked 2021, 2023, 2024 • Skipped 2025</p><p class="reason">📊 Every-other-year pattern = due for 2026</p></div></div>
+
+<div class="predict-card"><div class="predict-pct pct-75">75%</div><div class="predict-info"><h4>Explain ListView / Custom ListView</h4><p>Asked 2021, 2023, 2025 (alternating)</p><p class="reason">📊 Alternating odd-year pattern. 2026 is even year — could break or continue</p></div></div>
+
+<div class="predict-card"><div class="predict-pct pct-70">70%</div><div class="predict-info"><h4>Explain Adapter with purpose</h4><p>Asked 2021, 2024 • Growing importance</p><p class="reason">📊 Core bridging concept, needed to explain ListView/Spinner</p></div></div>
+
+<div class="predict-card"><div class="predict-pct pct-70">70%</div><div class="predict-info"><h4>Structure of Android Application</h4><p>Asked 2021, 2022, 2023, 2024 in Section B</p><p class="reason">📊 4-year streak, skipped 2025 — likely to return</p></div></div>
+
+<div class="predict-section-label">📝 Section C/D — Essay (2-3 Questions Expected) — HIGH STAKES</div>
+
+<div class="predict-card"><div class="predict-pct pct-95">95%</div><div class="predict-info"><h4>Explain Activity Lifecycle in detail (with diagram)</h4><p>Asked as essay in ALL 5 years (2021-2025)</p><p class="reason">📊 THE most guaranteed essay question. NEVER skipped. Draw the complete diagram!</p></div></div>
+
+<div class="predict-card"><div class="predict-pct pct-90">90%</div><div class="predict-info"><h4>Explain different types of Layouts in Android</h4><p>2021→Controls, 2022→Menus, 2023→Controls, 2024→Layouts, 2025→Menus</p><p class="reason">📊 ALTERNATING PATTERN: Layouts(2024) → Menus(2025) → <strong>Layouts(2026)</strong> is the predicted cycle!</p></div></div>
+
+<div class="predict-card"><div class="predict-pct pct-85">85%</div><div class="predict-info"><h4>Explain Resources in Android in detail</h4><p>Asked 2021, 2023, 2025 (odd year pattern)</p><p class="reason">📊 Even though 2026 is even, resources appear frequently as essay alternative</p></div></div>
+
+<div class="predict-card"><div class="predict-pct pct-80">80%</div><div class="predict-info"><h4>SQLite Database manipulation / CRUD operations</h4><p>Asked 2021, 2022 as essay • Not asked recently = DUE for big question</p><p class="reason">📊 2-year absence from essay section — likely to return as essay or long Section B</p></div></div>
+
+<div class="predict-card"><div class="predict-pct pct-75">75%</div><div class="predict-info"><h4>Android Controls — Explain 5 common controls</h4><p>Asked 2021, 2023 as essay</p><p class="reason">📊 Alternating with layouts/menus for the second essay slot</p></div></div>
+
+<div class="tip-box" style="margin-top:20px">
+<strong>🧠 My Strategy Recommendation:</strong><br>
+<strong>DEFINITE Section A:</strong> DVM, Fragment, Emulator/AVD, Activity, Intent, Content Provider, Toast, OHA, Shared Preferences, GridView/GridLayout<br>
+<strong>DEFINITE Section B:</strong> Intent (detailed), Spinner (with code), Fragment Lifecycle, SQLite/Cursor, Content Providers, Pending Intent, Structure of App<br>
+<strong>DEFINITE Section C:</strong> Activity Lifecycle (ALWAYS!), Layouts (alternating pattern predicts this!)<br>
+<strong>BACKUP Section C:</strong> Resources, SQLite CRUD, Android Controls, Menus<br><br>
+<em style="color:var(--yellow)">⚠️ These are predictions based on pattern analysis, not guarantees. Cover all topics but prioritize these!</em>
+</div>
+
+<div class="predict-section-label">🎲 SURPRISE TOPICS — Never Asked But IN Syllabus (Examiner May Introduce Fresh!)</div>
+
+<div class="tip-box" style="margin-bottom:16px">
+<strong>⚠️ Why these matter:</strong> Examiners sometimes introduce <strong>fresh questions</strong> from the syllabus that were never asked before. These topics are all in your module PDFs but have ZERO exam history. Knowing even a 2-3 line answer for each gives you an edge!
+</div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-2">NEW?</span> AutoCompleteTextView & MultiAutoCompleteTextView</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>AutoCompleteTextView</strong> — A TextView that shows suggestions as user types. Works with an ArrayAdapter for suggestions.
+<pre>&lt;AutoCompleteTextView android:id="@+id/auto1"
+  android:layout_width="fill_parent"
+  android:layout_height="wrap_content" /&gt;
+
+// In Java:
+String[] items = {"English", "French", "German"};
+ArrayAdapter&lt;String&gt; adapter = new ArrayAdapter&lt;&gt;(this,
+    android.R.layout.simple_dropdown_item_1line, items);
+AutoCompleteTextView actv = findViewById(R.id.auto1);
+actv.setAdapter(adapter);</pre>
+<strong>MultiAutoCompleteTextView</strong> — Same but gives suggestions for <strong>each word</strong> (not just the whole text). Requires a <code>Tokenizer</code> (e.g., <code>CommaTokenizer</code>) to know where to start suggesting again.
+<div class="tip-box"><strong>Why it could appear:</strong> It's a unique control in Module 3, untouched for 5 years. Examiners might ask "Explain AutoComplete controls in Android"</div>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-2">NEW?</span> Styles & Themes in Android</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>Style</strong> — A collection of properties (text color, font size, background) applied to individual views via <code>style="@style/MyStyle"</code>
+<pre>&lt;!-- In res/values/styles.xml --&gt;
+&lt;style name="MyTextStyle"&gt;
+  &lt;item name="android:textColor"&gt;#FF0000&lt;/item&gt;
+  &lt;item name="android:textSize"&gt;20sp&lt;/item&gt;
+&lt;/style&gt;
+
+&lt;!-- Usage in layout --&gt;
+&lt;TextView style="@style/MyTextStyle" ... /&gt;</pre>
+<strong>Theme</strong> — A style applied to an entire Activity or Application (not just one view). Set in AndroidManifest.xml:
+<pre>&lt;activity android:theme="@style/MyActivityTheme"&gt;
+&lt;application android:theme="@android:style/Theme.NoTitleBar"&gt;</pre>
+HTML tags in strings: <code>&lt;i&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;u&gt;</code>, <code>&lt;sup&gt;</code>, <code>&lt;sub&gt;</code>, <code>&lt;strike&gt;</code>, <code>&lt;big&gt;</code>, <code>&lt;small&gt;</code>.<br>
+<strong>Spannable</strong> — Allows styling text portions programmatically at runtime.
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-2">NEW?</span> Gallery Control</h3><span class="arrow">▼</span></div><div class="card-body">
+A <strong>Gallery</strong> is a horizontally scrollable list that always focuses on the center item. Typically used for photo galleries in touch mode. Uses a custom image adapter. Extends <code>AdapterView</code>.
+<pre>&lt;Gallery android:id="@+id/gallery1"
+  android:layout_width="fill_parent"
+  android:layout_height="wrap_content" /&gt;</pre>
+Uses an <code>ImageAdapter</code> (custom BaseAdapter) to supply images. Deprecated in newer Android versions but still in syllabus.
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-2">NEW?</span> Android Java Packages Overview</h3><span class="arrow">▼</span></div><div class="card-body">
+Key packages in Android SDK:<ul>
+<li><code>android.app</code> — Application model (Activity, Fragment, Dialog, Notification)</li>
+<li><code>android.content</code> — Content providers, SharedPreferences</li>
+<li><code>android.database.sqlite</code> — SQLite database classes</li>
+<li><code>android.view</code> — View, ViewGroup, Menu, animations</li>
+<li><code>android.widget</code> — UI controls (Button, TextView, ListView, Spinner, etc.)</li>
+<li><code>android.graphics</code> — Bitmap, Canvas, Color, Paint, Path</li>
+<li><code>android.media</code> — MediaPlayer, MediaRecorder, Ringtone</li>
+<li><code>android.net</code> — Uri, ConnectivityManager, Wi-Fi</li>
+<li><code>android.telephony</code> — TelephonyManager, SMS</li>
+<li><code>android.location</code> — Location, GeoCoder, LocationManager</li>
+<li><code>android.webkit</code> — WebView, CacheManager</li>
+<li><code>com.google.android.maps</code> — MapView, MapController</li>
+</ul>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-2">NEW?</span> ContentResolver & ContentValues</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>ContentResolver</strong> — The object used by clients to interact with Content Providers. Obtained via <code>activity.getContentResolver()</code>. Has methods: <code>query()</code>, <code>insert()</code>, <code>update()</code>, <code>delete()</code>.
+<pre>ContentResolver cr = getContentResolver();
+Cursor c = cr.query(uri, projection, selection, selectionArgs, sortOrder);</pre>
+<strong>ContentValues</strong> — A dictionary of key/value pairs (column name → value) used for inserting/updating records:
+<pre>ContentValues values = new ContentValues();
+values.put("title", "New Note");
+values.put("body", "Note content");
+Uri newUri = cr.insert(NotePad.Notes.CONTENT_URI, values);</pre>
+<div class="tip-box"><strong>Why it could appear:</strong> Content Provider questions have been asked, but the specific classes ContentResolver and ContentValues have never been asked separately — could appear as a "differentiate" or "explain" question.</div>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-2">NEW?</span> Intent Resolution Rules (Action, Data, Category matching)</h3><span class="arrow">▼</span></div><div class="card-body">
+When an <strong>implicit intent</strong> is fired, Android resolves which component handles it using intent filters:<ul>
+<li><strong>Action matching:</strong> Intent's action must be in the filter's action list (or filter has no actions = match all)</li>
+<li><strong>Data Type matching:</strong> Intent's MIME type must be in filter's data type list. Case-sensitive. Supports wildcards (*)</li>
+<li><strong>Data Scheme:</strong> URI scheme (http, content, file) must match. <code>content:</code> and <code>file:</code> always match</li>
+<li><strong>Data Authority:</strong> Domain name must match if specified in filter</li>
+<li><strong>Data Path:</strong> Path must match if specified. Scheme + Authority + Path work together</li>
+<li><strong>Category:</strong> Intent's categories must ALL be present in the filter</li>
+</ul>
+<strong>Explicit Intent</strong> = component name set → only component name matters, everything else ignored.
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-2">NEW?</span> onSaveInstanceState() & Persisting Application State</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>onSaveInstanceState(Bundle)</strong> — Called before an activity is destroyed (e.g., screen rotation). Save state data to the Bundle:
+<pre>@Override
+protected void onSaveInstanceState(Bundle outState) {
+    super.onSaveInstanceState(outState);
+    outState.putString("key", "value");
+    outState.putInt("score", 100);
+}
+
+// Restore in onCreate:
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    if (savedInstanceState != null) {
+        String val = savedInstanceState.getString("key");
+    }
+}</pre>
+<strong>Note:</strong> <code>onSaveInstanceState()</code> was asked in 2021 but only once. Persisting state is a Module 1 concept that could surface again.
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-2">NEW?</span> Dynamic Menus (onPrepareOptionsMenu)</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>onPrepareOptionsMenu()</strong> — Called every time a menu is about to be shown (unlike <code>onCreateOptionsMenu</code> which is called once). Use it to enable/disable/modify menu items dynamically based on app state.
+<pre>@Override
+public boolean onPrepareOptionsMenu(Menu menu) {
+    MenuItem item = menu.findItem(R.id.menu_save);
+    item.setEnabled(hasChanges); // enable only if data changed
+    return super.onPrepareOptionsMenu(menu);
+}</pre>
+For Android 3.0+, call <code>invalidateOptionsMenu()</code> to force <code>onPrepareOptionsMenu()</code> to be called.
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-2">NEW?</span> Action Bar Navigation Modes (Tabbed, List, Standard)</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>Action Bar</strong> (Android 3.0+) replaces the old title bar with a rich navigation bar. Three modes:<br>
+<strong>1. Standard:</strong> <code>ActionBar.NAVIGATION_MODE_STANDARD</code> — Just title + menu icons<br>
+<strong>2. Tabbed:</strong> <code>ActionBar.NAVIGATION_MODE_TABS</code> — Shows tabs. Requires <code>TabListener</code> with callbacks: <code>onTabSelected()</code>, <code>onTabUnselected()</code>, <code>onTabReselected()</code>
+<pre>ActionBar bar = getActionBar();
+bar.setNavigationMode(ActionBar.NAVIGATION_MODE_TABS);
+Tab tab1 = bar.newTab().setText("Tab1").setTabListener(listener);
+bar.addTab(tab1);</pre>
+<strong>3. List:</strong> <code>ActionBar.NAVIGATION_MODE_LIST</code> — Drop-down list. Needs <code>SpinnerAdapter</code> + <code>OnNavigationListener</code><br><br>
+<strong>Action Bar areas:</strong> Home Icon, Title, Tabs, Action Icons (<code>showAsAction="ifRoom"</code>), Menu overflow icon.
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-2">NEW?</span> Plurals & Dimension Resources (Specific)</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>Plurals</strong> — String resources that change based on quantity:
+<pre>&lt;plurals name="eggs"&gt;
+  &lt;item quantity="one"&gt;There is 1 egg&lt;/item&gt;
+  &lt;item quantity="other"&gt;There are %d eggs&lt;/item&gt;
+&lt;/plurals&gt;
+
+// Java:
+String s = res.getQuantityString(R.plurals.eggs, count, count);</pre>
+Possible quantity values: "one" and "other" (for English). Czech has "one", "few", "other".<br><br>
+<strong>Dimension units:</strong> <code>px</code> (pixels), <code>dp</code> (density-independent, 160dpi base), <code>sp</code> (scale-independent, for fonts), <code>in</code> (inches), <code>mm</code> (millimeters), <code>pt</code> (points)
+<pre>&lt;dimen name="text_size"&gt;18sp&lt;/dimen&gt;
+&lt;dimen name="margin"&gt;16dp&lt;/dimen&gt;
+
+// Java:
+float d = getResources().getDimension(R.dimen.text_size);</pre>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-2">NEW?</span> Steps to Run App on Real Device</h3><span class="arrow">▼</span></div><div class="card-body">
+Steps to run an Android app on a real device:<ol>
+<li><strong>Install USB drivers</strong> — Google supplies drivers under <code>usb_driver</code> subdirectory of Android SDK. Other vendors provide their own.</li>
+<li><strong>Enable USB Debugging</strong> on the device (Settings → Developer Options → USB Debugging)</li>
+<li><strong>Connect device</strong> via USB to workstation</li>
+<li><strong>Verify connection:</strong> Run <code>adb devices</code> to see connected devices</li>
+<li><strong>Run/Debug:</strong> In Eclipse/Android Studio, choose Run → device appears in target selection dialog</li>
+<li>If device doesn't appear, edit <strong>Run Configuration</strong> to manually select target</li>
+</ol>
+<div class="tip-box"><strong>Why it could appear:</strong> This is explicitly in Module 1 and was asked in 2021 as essay ("Explain steps to run app on real device"). Could return!</div>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-2">NEW?</span> FILL_PARENT vs MATCH_PARENT & WRAP_CONTENT</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>FILL_PARENT</strong> was deprecated in Android 2.2 and renamed to <strong>MATCH_PARENT</strong> (same value: -1). Both mean: view should take up all remaining space of parent.<br><br>
+<strong>WRAP_CONTENT</strong> (value: -2) means: view should be just big enough to fit its content.<br><br>
+These are used in <code>layout_width</code> and <code>layout_height</code>:
+<pre>android:layout_width="match_parent"   &lt;!-- fills parent width --&gt;
+android:layout_height="wrap_content"  &lt;!-- just enough height --&gt;</pre>
+</div></div>
+
+</section>
+
+<!-- HIDDEN SUB-TOPICS -->
+<section id="hidden-subs">
+<div class="section-title">🧠 Hidden Sub-Topics Within Asked Topics</div>
+<p style="font-size:13px;color:var(--muted);margin-bottom:8px">These are specific concepts <strong style="color:var(--red)">INSIDE</strong> topics that get asked — but these exact sub-parts have never come individually. Examiners love picking fresh angles from familiar topics!</p>
+<div class="tip-box" style="margin-bottom:20px"><strong>How to read this:</strong> Each card shows a <strong>parent topic</strong> (which IS asked) → then the <strong>hidden sub-concepts</strong> within it that have NOT been asked yet. Learn these for the edge!</div>
+
+<!-- ACTIVITY hidden -->
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>🔵 ACTIVITY — Hidden Sub-Topics</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>Parent topic "Activity Lifecycle" is asked every year. But these specifics NEVER asked:</strong><br><br>
+
+<strong>1. Activity States (4 states)</strong> — Never asked as standalone!
+<ul>
+<li><strong>Active/Running</strong> — In foreground, user interacting</li>
+<li><strong>Paused</strong> — Partially visible (dialog on top), still alive but may be killed</li>
+<li><strong>Stopped</strong> — Completely hidden, retains state but can be killed anytime</li>
+<li><strong>Dead/Destroyed</strong> — Activity removed from memory</li>
+</ul>
+
+<strong>2. onSaveInstanceState() vs onPause()</strong> — Never asked to differentiate!
+<ul>
+<li><code>onSaveInstanceState(Bundle)</code> — Called BEFORE destruction. Save UI state (scroll position, text). NOT guaranteed to be called!</li>
+<li><code>onPause()</code> — Always called. Save persistent data here (database writes)</li>
+<li><code>onRestoreInstanceState(Bundle)</code> — Called AFTER onStart() when recreating. Alternative to checking Bundle in onCreate()</li>
+</ul>
+<pre>// Save
+protected void onSaveInstanceState(Bundle outState) {
+    super.onSaveInstanceState(outState);
+    outState.putInt("score", playerScore);
+}
+// Restore
+protected void onRestoreInstanceState(Bundle saved) {
+    super.onRestoreInstanceState(saved);
+    playerScore = saved.getInt("score");
+}</pre>
+
+<strong>3. startActivityForResult() & onActivityResult()</strong> — Intent asked but THIS flow never asked!
+<pre>// Start activity expecting result
+Intent i = new Intent(this, PickColorActivity.class);
+startActivityForResult(i, REQUEST_CODE);
+
+// Receive result
+protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+    if (requestCode == REQUEST_CODE && resultCode == RESULT_OK) {
+        String color = data.getStringExtra("color");
+    }
+}</pre>
+
+<strong>4. Fundamental Components Summary</strong> — Asked "what is activity" but never "list all 6 components":
+<ul>
+<li><strong>View</strong> — UI building block (Button, TextView, etc.)</li>
+<li><strong>Activity</strong> — Screen with UI</li>
+<li><strong>Fragment</strong> — Sub-activity module</li>
+<li><strong>Intent</strong> — Messaging object</li>
+<li><strong>Content Provider</strong> — Data sharing mechanism</li>
+<li><strong>Service</strong> — Background processing</li>
+</ul>
+</div></div>
+
+<!-- INTENT hidden -->
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>🟢 INTENT — Hidden Sub-Topics</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>Intents are asked EVERY year. But these specific parts never asked:</strong><br><br>
+
+<strong>1. Intent Composition (5 parts)</strong> — Always asked generally, never broken down:
+<ul>
+<li><strong>Action</strong> — What to do (ACTION_VIEW, ACTION_PICK, ACTION_EDIT, ACTION_DIAL, ACTION_CALL)</li>
+<li><strong>Data (URI)</strong> — Data to operate on. Format: <code>scheme://authority/path</code></li>
+<li><strong>Extras (Bundle)</strong> — Additional key-value data: <code>intent.putExtra("key", value)</code></li>
+<li><strong>Component Name</strong> — Explicit target class (only for explicit intents)</li>
+<li><strong>Category</strong> — Additional info: CATEGORY_LAUNCHER, CATEGORY_DEFAULT, CATEGORY_BROWSABLE</li>
+</ul>
+
+<strong>2. Intent Filter in XML</strong> — Never asked to write the XML!
+<pre>&lt;activity android:name=".ViewActivity"&gt;
+  &lt;intent-filter&gt;
+    &lt;action android:name="android.intent.action.VIEW"/&gt;
+    &lt;category android:name="android.intent.category.DEFAULT"/&gt;
+    &lt;data android:scheme="http"
+          android:host="www.example.com"/&gt;
+  &lt;/intent-filter&gt;
+&lt;/activity&gt;</pre>
+
+<strong>3. Common Intent Actions</strong> — Asked "what is ACTION_PICK" but never a full list:
+<ul>
+<li><code>ACTION_VIEW</code> — Display data (web page, contact, map)</li>
+<li><code>ACTION_EDIT</code> — Edit given data</li>
+<li><code>ACTION_PICK</code> — Pick item from list, returns URI</li>
+<li><code>ACTION_GET_CONTENT</code> — Like PICK but uses MIME type</li>
+<li><code>ACTION_DIAL</code> — Open dialer with number (user presses call)</li>
+<li><code>ACTION_CALL</code> — Directly makes the call (needs permission!)</li>
+<li><code>ACTION_SEND</code> — Share data to another app</li>
+<li><code>ACTION_MAIN</code> — Entry point, no data expected</li>
+</ul>
+
+<strong>4. Difference: Explicit vs Implicit (Table format for exam)</strong>
+<pre>Explicit Intent              | Implicit Intent
+-----------------------------|-----------------------------
+Specifies component name     | Specifies action/data only
+Used within same app         | Used across different apps
+Faster (direct)              | Slower (system resolves)
+e.g., new Intent(this, B.class) | e.g., new Intent(ACTION_VIEW)</pre>
+</div></div>
+
+<!-- FRAGMENT hidden -->
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>🟣 FRAGMENT — Hidden Sub-Topics</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>Fragment lifecycle asked every year. But these deeper parts never asked:</strong><br><br>
+
+<strong>1. Fragment Transaction — Add vs Replace</strong>
+<pre>FragmentManager fm = getFragmentManager();
+FragmentTransaction ft = fm.beginTransaction();
+
+// ADD — adds fragment on top (old fragment stays)
+ft.add(R.id.container, new MyFragment());
+
+// REPLACE — removes old, adds new
+ft.replace(R.id.container, new MyFragment());
+
+// Save to back stack (user can press Back to undo)
+ft.addToBackStack("tag");
+
+ft.commit(); // MUST call commit!</pre>
+
+<strong>2. Fragment Communication (3 ways)</strong> — Never asked specifically!
+<ul>
+<li><strong>Direct call:</strong> <code>getFragmentManager().findFragmentByTag("tag")</code> then cast and call methods</li>
+<li><strong>Interface callback:</strong> Fragment defines interface, Activity implements it. Safest approach.</li>
+<li><strong>setTargetFragment():</strong> Fragment A sets itself as target of Fragment B. Fragment B calls <code>getTargetFragment()</code> to access A.</li>
+</ul>
+<pre>// Direct communication
+FragmentOther frag = (FragmentOther) getFragmentManager()
+    .findFragmentByTag("other");
+frag.callCustomMethod(arg1, arg2);
+
+// Target fragment
+mCalledFragment.setTargetFragment(this, 0);
+// Inside called fragment:
+TextView tv = (TextView) getTargetFragment()
+    .getView().findViewById(R.id.text1);</pre>
+
+<strong>3. Fragment vs Activity Differences</strong> — Never asked to compare!
+<pre>Fragment                      | Activity
+------------------------------|-----------------------------
+Sub-class of Object           | Sub-class of Context
+Must live inside an Activity  | Independent component
+Has onCreateView()            | Has setContentView()
+Added via FragmentTransaction | Started via Intent
+Can be reused in multiple     | Single purpose
+  activities                  |
+Lifecycle depends on host     | Independent lifecycle</pre>
+
+<strong>4. Fragment Persistence on Rotation</strong> — Android automatically saves/restores fragments during configuration changes. Arguments bundle is saved. Fragment type is remembered. <code>onSaveInstanceState()</code> saves state bundles.
+</div></div>
+
+<!-- CONTENT PROVIDER hidden -->
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>🟠 CONTENT PROVIDER — Hidden Sub-Topics</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>Content Providers asked 3+ years. But implementation details never asked:</strong><br><br>
+
+<strong>1. Content URI Structure (4 parts)</strong> — Never asked to break down!
+<pre>content://com.android.contacts/contacts/23
+│         │                    │        │
+scheme    authority            path     id
+
+• Scheme: Always "content://"
+• Authority: Unique provider name (like domain)
+• Path: Table/resource type
+• ID: Specific record (optional)</pre>
+
+<strong>2. Implementing Your Own Content Provider</strong> — 6 methods to override:
+<pre>public class MyProvider extends ContentProvider {
+    public boolean onCreate() { /* init DB */ }
+    public Cursor query(Uri uri, ...) { /* SELECT */ }
+    public Uri insert(Uri uri, ContentValues values) { /* INSERT */ }
+    public int update(Uri uri, ContentValues values, ...) { /* UPDATE */ }
+    public int delete(Uri uri, ...) { /* DELETE */ }
+    public String getType(Uri uri) { /* return MIME type */ }
+}
+
+// Register in AndroidManifest.xml:
+&lt;provider android:name=".MyProvider"
+    android:authorities="com.example.myprovider"/&gt;</pre>
+
+<strong>3. MIME Types in Content Provider</strong> — <code>getType()</code> returns:
+<ul>
+<li>Single row: <code>vnd.android.cursor.item/vnd.example.note</code></li>
+<li>Multiple rows: <code>vnd.android.cursor.dir/vnd.example.notes</code></li>
+</ul>
+
+<strong>4. Where Clause in Queries</strong> — Never asked how filtering works:
+<pre>// Simple where clause
+Cursor c = db.query("notes",
+    new String[]{"_id", "title"},  // columns
+    "title LIKE ?",                 // WHERE clause
+    new String[]{"%search%"},       // WHERE args
+    null, null, "title ASC");       // group, having, order</pre>
+</div></div>
+
+<!-- SQLITE hidden -->
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>🔴 SQLITE DATABASE — Hidden Sub-Topics</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>SQLite CRUD asked 4 years. But these specific parts never asked:</strong><br><br>
+
+<strong>1. SQLiteOpenHelper — Complete Implementation</strong>
+<pre>public class MyDBHelper extends SQLiteOpenHelper {
+    private static final String DB_NAME = "myapp.db";
+    private static final int DB_VERSION = 1;
+
+    public MyDBHelper(Context ctx) {
+        super(ctx, DB_NAME, null, DB_VERSION);
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        // Called FIRST TIME only
+        db.execSQL("CREATE TABLE notes ("
+            + "_id INTEGER PRIMARY KEY AUTOINCREMENT,"
+            + "title TEXT, body TEXT)");
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldV, int newV) {
+        // Called when DB_VERSION increases
+        db.execSQL("DROP TABLE IF EXISTS notes");
+        onCreate(db);
+    }
+}</pre>
+
+<strong>2. rawQuery() vs query()</strong> — Never differentiated!
+<pre>// rawQuery — write raw SQL
+Cursor c = db.rawQuery("SELECT * FROM notes WHERE _id=?",
+    new String[]{"1"});
+
+// query — structured method (safer)
+Cursor c = db.query("notes", null, "_id=?",
+    new String[]{"1"}, null, null, null);</pre>
+
+<strong>3. Full Cursor Navigation</strong> — Cursor asked but never complete methods:
+<pre>Cursor c = db.query(...);
+c.getCount();           // total rows
+c.getColumnCount();     // total columns
+c.getColumnNames();     // array of column names
+c.moveToFirst();        // go to first row
+c.moveToNext();         // go to next row
+c.moveToLast();         // go to last row
+c.moveToPosition(5);    // go to row 5
+c.moveToPrevious();     // go back one
+c.isFirst();            // check if first
+c.isLast();             // check if last
+c.isAfterLast();        // past the end?
+c.getString(colIndex);  // get string value
+c.getInt(colIndex);     // get int value
+c.close();              // ALWAYS close cursor!</pre>
+
+<strong>4. Database Versioning</strong> — When you change <code>DB_VERSION</code>, <code>onUpgrade()</code> is automatically called. This is how you migrate schema changes.
+</div></div>
+
+<!-- MENUS hidden -->
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>🟡 MENUS — Hidden Sub-Topics</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>Menu types asked 4 years. But these internals never asked:</strong><br><br>
+
+<strong>1. Three Ways to Respond to Menu Clicks</strong> — Never asked to compare!
+<ul>
+<li><strong>a) onOptionsItemSelected()</strong> — Standard callback. Check <code>item.getItemId()</code> in switch. Return <code>true</code> if handled.</li>
+<li><strong>b) Listener:</strong> Implement <code>OnMenuClickListener</code>, call <code>menuItem.setOnMenuItemClickListener(listener)</code>. Called BEFORE onOptionsItemSelected!</li>
+<li><strong>c) Intent:</strong> <code>menuItem.setIntent(intent)</code>. If nothing else handles it, intent fires automatically via <code>startActivity()</code></li>
+</ul>
+
+<strong>2. Menu Groups Operations</strong> — Never asked!
+<pre>menu.removeGroup(groupId);          // remove all items in group
+menu.setGroupCheckable(id, true, true);  // radio buttons
+menu.setGroupEnabled(id, false);    // disable entire group
+menu.setGroupVisible(id, false);    // hide entire group</pre>
+
+<strong>3. Menu Categories (Sort Order Ranges)</strong>:
+<ul>
+<li><strong>Secondary</strong> — Less important items</li>
+<li><strong>System</strong> — Reserved for Android system menus</li>
+<li><strong>Alternative</strong> — Contributed by external apps</li>
+<li><strong>Container</strong> — For parent/layout related menus</li>
+</ul>
+
+<strong>4. Context Menu — Complete Steps</strong>:
+<ol>
+<li>In <code>onCreate()</code>: call <code>registerForContextMenu(view)</code></li>
+<li>Override <code>onCreateContextMenu()</code>: populate menu items</li>
+<li>Override <code>onContextItemSelected()</code>: handle clicks</li>
+</ol>
+<pre>// Step 1: Register
+registerForContextMenu(myTextView);
+
+// Step 2: Create
+public void onCreateContextMenu(ContextMenu menu, View v,
+        ContextMenuInfo menuInfo) {
+    menu.add(0, 1, 0, "Option 1");
+    menu.add(0, 2, 0, "Option 2");
+}
+
+// Step 3: Handle
+public boolean onContextItemSelected(MenuItem item) {
+    switch(item.getItemId()) {
+        case 1: /* do something */ return true;
+    }
+    return super.onContextItemSelected(item);
+}</pre>
+</div></div>
+
+<!-- LAYOUT hidden -->
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>🔵 LAYOUTS — Hidden Sub-Topics</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>Layout types asked 5 years. But specific attributes/features never asked:</strong><br><br>
+
+<strong>1. LinearLayout — layout_weight</strong> — Distributes remaining space proportionally:
+<pre>&lt;LinearLayout android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"&gt;
+
+    &lt;Button android:layout_width="0dp"
+        android:layout_weight="1"  &lt;!-- 1/3 of space --&gt;
+        android:text="A"/&gt;
+    &lt;Button android:layout_width="0dp"
+        android:layout_weight="2"  &lt;!-- 2/3 of space --&gt;
+        android:text="B"/&gt;
+&lt;/LinearLayout&gt;</pre>
+
+<strong>2. RelativeLayout — All Position Attributes</strong>:
+<pre>android:layout_above="@id/view1"
+android:layout_below="@id/view1"
+android:layout_toLeftOf="@id/view1"
+android:layout_toRightOf="@id/view1"
+android:layout_alignParentTop="true"
+android:layout_alignParentBottom="true"
+android:layout_alignParentLeft="true"
+android:layout_alignParentRight="true"
+android:layout_centerInParent="true"
+android:layout_centerHorizontal="true"
+android:layout_centerVertical="true"</pre>
+
+<strong>3. TableLayout — Column Control</strong>:
+<pre>&lt;TableLayout
+    android:stretchColumns="1"    &lt;!-- column 1 stretches --&gt;
+    android:shrinkColumns="0"     &lt;!-- column 0 can shrink --&gt;
+    android:collapseColumns="2"&gt; &lt;!-- column 2 hidden --&gt;
+  &lt;TableRow&gt;
+    &lt;TextView android:text="Name"/&gt;
+    &lt;EditText android:layout_span="2"/&gt; &lt;!-- spans 2 cols --&gt;
+  &lt;/TableRow&gt;
+&lt;/TableLayout&gt;</pre>
+
+<strong>4. GridLayout — Span & Position</strong>:
+<pre>&lt;GridLayout android:columnCount="3" android:rowCount="2"&gt;
+  &lt;Button android:layout_column="0"
+      android:layout_row="0"
+      android:layout_columnSpan="2"    &lt;!-- spans 2 columns --&gt;
+      android:layout_gravity="fill"/&gt;  &lt;!-- NOT weight! --&gt;
+&lt;/GridLayout&gt;
+NOTE: layout_weight does NOT work in GridLayout!</pre>
+
+<strong>5. FrameLayout — setMeasureAllChildren(true)</strong>:
+<ul>
+<li>Size is computed from LARGEST child</li>
+<li>If largest child starts invisible, use <code>setMeasureAllChildren(true)</code> so all children measured</li>
+<li>XML: <code>android:measureAllChildren="true"</code></li>
+</ul>
+</div></div>
+
+<!-- CONTROLS hidden -->
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>🟢 UI CONTROLS — Hidden Sub-Topics</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>Controls asked but these specific ones never asked individually:</strong><br><br>
+
+<strong>1. ToggleButton</strong> — A button with on/off states:
+<pre>&lt;ToggleButton android:id="@+id/toggle1"
+    android:textOn="Enabled"
+    android:textOff="Disabled"
+    android:checked="false"/&gt;
+
+// Check state
+ToggleButton tb = findViewById(R.id.toggle1);
+boolean isOn = tb.isChecked();</pre>
+
+<strong>2. ImageButton vs Button</strong>:
+<ul>
+<li><strong>Button</strong> — Shows text (<code>android:text</code>)</li>
+<li><strong>ImageButton</strong> — Shows image (<code>android:src="@drawable/icon"</code>). Cannot have text!</li>
+</ul>
+
+<strong>3. RadioButton & RadioGroup</strong> — RadioButtons MUST be inside a RadioGroup for mutual exclusion:
+<pre>&lt;RadioGroup android:id="@+id/rg1"
+    android:orientation="vertical"&gt;
+    &lt;RadioButton android:id="@+id/rb1" android:text="Male"/&gt;
+    &lt;RadioButton android:id="@+id/rb2" android:text="Female"/&gt;
+&lt;/RadioGroup&gt;
+
+// Get selected
+RadioGroup rg = findViewById(R.id.rg1);
+int selectedId = rg.getCheckedRadioButtonId();</pre>
+
+<strong>4. CheckBox</strong> — Independent selection (not mutually exclusive like radio):
+<pre>&lt;CheckBox android:id="@+id/cb1"
+    android:text="I agree"
+    android:checked="false"/&gt;
+
+CheckBox cb = findViewById(R.id.cb1);
+if (cb.isChecked()) { /* ... */ }</pre>
+
+<strong>5. DatePicker & TimePicker</strong> — Asked once in 2025, might ask specifics:
+<pre>&lt;DatePicker android:id="@+id/dp1"/&gt;
+DatePicker dp = findViewById(R.id.dp1);
+int year = dp.getYear();
+int month = dp.getMonth();  // 0-based!
+int day = dp.getDayOfMonth();
+
+&lt;TimePicker android:id="@+id/tp1"/&gt;
+TimePicker tp = findViewById(R.id.tp1);
+int hour = tp.getCurrentHour();
+int min = tp.getCurrentMinute();</pre>
+
+<strong>6. Building UI: Code vs XML vs Both</strong> — Never asked to compare!
+<pre>// Method 1: Pure Java Code
+Button btn = new Button(this);
+btn.setText("Click Me");
+LinearLayout ll = new LinearLayout(this);
+ll.addView(btn);
+setContentView(ll);
+
+// Method 2: Pure XML (most common)
+setContentView(R.layout.activity_main);
+
+// Method 3: XML + Code (hybrid)
+setContentView(R.layout.activity_main);
+LinearLayout ll = findViewById(R.id.layout1);
+Button btn = new Button(this);
+ll.addView(btn); // add code-created view to XML layout</pre>
+</div></div>
+
+<!-- RESOURCES hidden -->
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>🟠 RESOURCES — Hidden Sub-Topics</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>Resources asked 3 years. But these specifics never asked:</strong><br><br>
+
+<strong>1. Defining Custom Resource IDs</strong>:
+<pre>&lt;!-- In res/values/ids.xml --&gt;
+&lt;resources&gt;
+  &lt;item type="id" name="custom_button_id"/&gt;
+&lt;/resources&gt;
+
+// Usage in XML:
+android:id="@id/custom_button_id"    (reference existing)
+android:id="@+id/new_button_id"      (create new ID)</pre>
+<code>@+id/name</code> = Create new ID. <code>@id/name</code> = Reference existing ID. <code>@android:id/</code> = System ID.
+
+<strong>2. String Arrays</strong>:
+<pre>&lt;string-array name="planets"&gt;
+  &lt;item&gt;Mercury&lt;/item&gt;
+  &lt;item&gt;Venus&lt;/item&gt;
+  &lt;item&gt;Earth&lt;/item&gt;
+&lt;/string-array&gt;
+
+// Java:
+String[] planets = getResources().getStringArray(R.array.planets);</pre>
+
+<strong>3. Color Resources </strong>:
+<pre>&lt;!-- res/values/colors.xml --&gt;
+&lt;color name="red"&gt;#FF0000&lt;/color&gt;
+&lt;color name="semi_transparent"&gt;#80FF0000&lt;/color&gt;
+
+// Formats: #RGB, #ARGB, #RRGGBB, #AARRGGBB
+// Java:
+int color = getResources().getColor(R.color.red);</pre>
+
+<strong>4. R.java — Auto-generated Resource Class</strong>:
+<ul>
+<li>Auto-generated in <code>gen/</code> folder. NEVER edit manually!</li>
+<li>Contains inner classes: <code>R.string</code>, <code>R.layout</code>, <code>R.drawable</code>, <code>R.id</code>, <code>R.menu</code>, <code>R.color</code>, <code>R.dimen</code></li>
+<li>Each resource gets a unique integer ID</li>
+<li>Access: <code>R.string.hello</code> returns int ID, use <code>getString(R.string.hello)</code> to get actual value</li>
+</ul>
+</div></div>
+
+<!-- DIALOG hidden -->
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>🔴 DIALOGS — Hidden Sub-Topics</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>DialogFragment asked once in 2021. But the full dialog system never tested:</strong><br><br>
+
+<strong>1. DialogFragment — Steps to Create</strong>:
+<pre>public class MyDialogFragment extends DialogFragment {
+    public static MyDialogFragment newInstance(String msg) {
+        MyDialogFragment f = new MyDialogFragment();
+        Bundle args = new Bundle();
+        args.putString("message", msg);
+        f.setArguments(args);
+        return f;
+    }
+
+    @Override
+    public Dialog onCreateDialog(Bundle savedInstanceState) {
+        String msg = getArguments().getString("message");
+        return new AlertDialog.Builder(getActivity())
+            .setTitle("Alert")
+            .setMessage(msg)
+            .setPositiveButton("OK", null)
+            .create();
+    }
+}
+
+// Show it:
+MyDialogFragment mdf = MyDialogFragment.newInstance("Hello!");
+mdf.show(getFragmentManager(), "dialog-tag");</pre>
+
+<strong>2. Dialogs are ASYNCHRONOUS in Android</strong> — Unlike Windows/JavaScript where dialog blocks code execution, Android dialogs are asynchronous (next line runs immediately). Use callbacks to handle user response!
+
+<strong>3. Types of Dialogs Android Supports</strong>:
+<ul>
+<li>Alert dialog, Prompt dialog</li>
+<li>Pick-list, Single-choice, Multiple-choice</li>
+<li>Progress dialog</li>
+<li>DatePickerDialog, TimePickerDialog</li>
+</ul>
+</div></div>
+
+</section>
+
+<!-- MOST REPEATED QUESTIONS -->
+<section id="most-repeated">
+<div class="section-title">🔥 Most Repeated Questions (Appear 3+ Years)</div>
+<p style="font-size:13px;color:var(--muted);margin-bottom:16px">Study these FIRST — they appear almost every year!</p>
+
+<div class="card open"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-5">5/5 yrs</span> What is DVM / Dalvik VM?</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>Dalvik Virtual Machine (DVM)</strong> is Android's custom Java Virtual Machine optimized specifically for the unique constraints of mobile devices.<br><br>
+
+<strong>Key points for Essay/Short Answer:</strong>
+<ul style="margin-left: 15px; margin-bottom: 12px;">
+<li>When you write a Java program for Android, the standard Java compiler converts the <code>.java</code> files into <code>.class</code> files.</li>
+<li>The <strong>dx tool</strong> in the Android SDK then converts these <code>.class</code> files into a single <code>.dex</code> (Dalvik Executable) file.</li>
+<li><strong>Why .dex instead of .class?</strong> Unlike JVM which uses a stack-based architecture, DVM uses a <strong>register-based</strong> architecture. This makes it execute instructions significantly faster and consume less memory.</li>
+<li><strong>Memory limitations:</strong> Mobile phones have very limited RAM and CPU power. DVM is highly optimized to run smoothly under these strict hardware constraints.</li>
+<li><strong>Battery efficiency:</strong> Because data is stored in registers rather than stacked, DVM executes code in fewer cycles, thereby heavily reducing battery consumption.</li>
+<li><strong>Isolation and Security:</strong> Every single Android app you open runs securely in its very own isolated DVM instance. If one application crashes, it will not bring down the entire system or affect other running apps.</li>
+<li><strong>History:</strong> It was named after a small fishing village in Iceland by its key developer, <strong>Dan Bornstein</strong>.</li>
+<li><strong>Modern Android:</strong> In Android 5.0 (Lollipop) and above, Google officially replaced DVM with <strong>ART (Android Runtime)</strong>. While DVM compiled code just-in-time (JIT), ART uses ahead-of-time (AOT) compilation for even faster app launching.</li>
+</ul>
+
+<div class="tip-box"><strong>Exam Tip:</strong> If asked for a 4-mark question, always mention: 1. It uses .dex files. 2. It is register-based (unlike JVM). 3. It optimizes battery and RAM. 4. Every app has its own instance.</div>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-5">5/5 yrs</span> What is OHA (Open Handset Alliance)?</h3><span class="arrow">▼</span></div><div class="card-body">
+The <strong>Open Handset Alliance (OHA)</strong> is a massive business alliance of 84+ technology and mobile companies whose goal is to develop open standards for mobile devices.<br><br>
+
+<strong>Important points to write:</strong>
+<ul style="margin-left: 15px;">
+<li>Google established the OHA in November 2007. This was the same day the Android platform was officially announced to the public.</li>
+<li>The main objective of the OHA was to develop Android as the first truly open and comprehensive platform for mobile devices, competing directly with Apple, Microsoft, and Nokia.</li>
+<li><strong>Who is in it?</strong> It consists of various groups in the mobile industry:
+  <ul>
+    <li>Mobile Operators: Sprint, T-Mobile, Vodafone.</li>
+    <li>Handset Manufacturers: HTC, Motorola, Samsung, LG.</li>
+    <li>Semiconductor/Chip Companies: Intel, Qualcomm, Texas Instruments.</li>
+    <li>Software Companies: Google, eBay.</li>
+  </ul>
+</li>
+<li>By making the Android OS open-source (via the Apache License), the OHA allowed any phone manufacturer in the world to use and customize the Android software for free, which led to Android's global domination.</li>
+</ul>
+</div></div>
+
+<div class="card open"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-5">5/5 yrs</span> Activity & Activity Lifecycle</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>Activity</strong> = A single screen with a UI. Most apps have several activities (Home screen, settings screen, etc).<br><br>
+
+<strong>Visual Lifecycle Flowchart (Draw this in the exam!):</strong>
+<div style="background:#f8fafc; padding:15px; border-radius:8px; border:1px solid #cbd5e1; font-family:monospace; font-size:13px; margin:10px 0; text-align:center; color:#334155; line-height:1.6">
+  <div style="background:#3b82f6; color:white; padding:4px 8px; border-radius:4px; display:inline-block">Activity Launched</div>
+  <br>↓<br>
+  <div style="background:#10b981; color:white; padding:4px 8px; border-radius:4px; display:inline-block">onCreate()</div>
+  <br>↓<br>
+  <div style="background:#10b981; color:white; padding:4px 8px; border-radius:4px; display:inline-block">onStart()</div>
+  <br>↓<br>
+  <div style="background:#10b981; color:white; padding:4px 8px; border-radius:4px; display:inline-block">onResume()</div>
+  <br>↓<br>
+  <div style="background:#22c55e; color:white; padding:4px 8px; border-radius:4px; border:2px solid #166534; display:inline-block; font-weight:bold">App is Running (Visible)</div>
+  <br>↓ (Another app opens)<br>
+  <div style="background:#f59e0b; color:white; padding:4px 8px; border-radius:4px; display:inline-block">onPause()</div>
+  <br>↓ (Fully hidden)<br>
+  <div style="background:#f97316; color:white; padding:4px 8px; border-radius:4px; display:inline-block">onStop()</div>
+  <br>↓ (App closed by user)<br>
+  <div style="background:#ef4444; color:white; padding:4px 8px; border-radius:4px; display:inline-block">onDestroy()</div>
+  <br>↓<br>
+  <div style="background:#64748b; color:white; padding:4px 8px; border-radius:4px; display:inline-block">Activity Shut Down</div>
+</div>
+
+<ul style="margin-left: 15px;">
+<li><code>onCreate(Bundle savedInstanceState)</code> — The first callback triggered when the system first creates the activity. You must use <code>setContentView()</code> here to define the XML layout for the activity's user interface. This is also where you initialize essential components (like finding views and setting click listeners).</li>
+<li><code>onStart()</code> — Once onCreate finishes, onStart is called. The activity is now preparing to be visible to the user, but the user cannot interact with it just yet.</li>
+<li><code>onResume()</code> — The activity comes to the foreground and is fully visible. The user can now interact with the screen (click buttons, type in text fields). The app stays in this state until something takes focus away.</li>
+<li><code>onPause()</code> — Triggered when a new semi-transparent activity opens on top, or a multi-window mode is activated. The activity is no longer in the foreground but is still partially visible. <strong>Important:</strong> You should pause video playback or save draft data here, because the user is leaving the active state!</li>
+<li><code>onStop()</code> — The activity is now completely hidden behind another activity or the home screen. It is no longer visible to the user at all. The app should release heavy resources (like unregistering broadcast receivers or stopping GPS checks) here to save battery.</li>
+<li><code>onRestart()</code> — Called if the user navigates back to the activity after it had been stopped. This simply brings the activity back to the onStart() phase.</li>
+<li><code>onDestroy()</code> — The final callback received before the activity is destroyed and completely removed from memory. This happens if the user swipes the app away from recents, or the system needs to kill the app to save RAM.</li>
+</ul>
+<div class="tip-box"><strong>Exam Tip:</strong> This is asked as an ESSAY question almost every year. Always draw the flowchart exactly like the one above, and describe every single callback step by step!</div>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-5">5/5 yrs</span> What is Intent? Explain types.</h3><span class="arrow">▼</span></div><div class="card-body">
+An <strong>Intent</strong> is a messaging object used to request an action from another component (like opening another screen or sending an email).<br><br>
+
+<strong>Two Types with Visual Examples:</strong><br><br>
+
+<strong>1. Explicit Intent (Navigating inside your own app)</strong><br>
+You know EXACTLY which Activity you want to open.
+<pre>Intent i = new Intent(this, SecondActivity.class);
+startActivity(i);</pre>
+<div style="background:#e0f2fe; padding:10px; border-radius:6px; margin-bottom:15px; border-left:4px solid #0284c7; font-size:13px">
+  <strong>Example UI Behavior:</strong><br>
+  User clicks "Settings" Button → App internally opens "SettingsActivity".
+</div>
+
+<strong>2. Implicit Intent (Asking another app to do it)</strong><br>
+You just declare an action (like viewing a website), and Android finds an app that can do it.
+<pre>Intent i = new Intent(Intent.ACTION_VIEW);
+i.setData(Uri.parse("http://www.google.com"));
+startActivity(i);</pre>
+<div style="background:#e0f2fe; padding:10px; border-radius:6px; margin-bottom:15px; border-left:4px solid #0284c7; font-size:13px">
+  <strong>Example UI Behavior:</strong><br>
+  User clicks a URL → Android shows a popup: <em>"Open with: Chrome or Firefox?"</em>
+</div>
+
+<strong>Intent Composition (What makes up an Intent?):</strong><br>
+<ul style="margin-left: 15px;">
+<li><strong>Action:</strong> What you want to do (e.g., <code>ACTION_VIEW</code>, <code>ACTION_SEND</code>, <code>ACTION_DIAL</code>).</li>
+<li><strong>Data:</strong> The exact URI data to act upon (e.g., a website URL, a contact's phone number).</li>
+<li><strong>Extras (Bundle):</strong> Key-value paired data passed between activities (e.g., passing a selected username to the next screen using <code>putExtra("username", "John")</code>).</li>
+<li><strong>Component Name:</strong> Explicitly targeting a specific class (like <code>SecondActivity.class</code>) to trigger.</li>
+<li><strong>Category:</strong> Gives additional information about the action (e.g., <code>CATEGORY_LAUNCHER</code> means this activity should show up in the app drawer).</li>
+</ul>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-5">5/5 yrs</span> Structure of Android Application</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>Important Notes for Essay:</strong>
+<ul style="margin-left: 15px;">
+<li><strong><code>AndroidManifest.xml</code> (The Rulebook):</strong> This is the root registry of the application. It contains all the essential information the Android system needs before it can run the app. You must declare all Activities, Services, and Permissions (like `INTERNET` or `CAMERA`) here. If an Activity is not in the manifest, the app will crash when trying to open it!</li>
+<li><strong><code>src/</code> (Source Code):</strong> This is where all your Java (or Kotlin) source files are kept, organized by package names. All your logic and lifecycle methods are written here.</li>
+<li><strong><code>res/</code> (Resources):</strong> Hardcoding UI things in Java is a bad practice. The <code>res/</code> folder neatly separates your logic from design.
+  <ul>
+  <li><code>res/layout/</code> — Contains all your XML screen designs.</li>
+  <li><code>res/values/</code> — Contains <code>strings.xml</code> (for localization/translations), <code>colors.xml</code>, and <code>dimens.xml</code>.</li>
+  <li><code>res/drawable/</code> — Contains images (.png, .jpg) and vector graphics.</li>
+  </ul>
+</li>
+<li><strong><code>gen/</code> & <code>R.java</code>:</strong> Contains auto-generated Java files. The most important is <code>R.java</code>. The Android compiler automatically generates unique IDs in this file for every layout, string, and image in the <code>res/</code> folder. <strong>Never edit this file manually!</strong></li>
+<li><strong><code>assets/</code>:</strong> Used for raw files (like custom fonts or a pre-packaged SQLite database file) that you want to read exactly as they are.</li>
+</ul>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-5">5/5 yrs</span> Fragment & Fragment Lifecycle</h3><span class="arrow">▼</span></div><div class="card-body">
+A <strong>Fragment</strong> is a modular section of an activity — like a sub-activity with its own lifecycle. Introduced in Android 3.0 (Honeycomb, API 11).<br><br>
+<strong>Lifecycle:</strong>
+<pre>onAttach() → onCreate() → onCreateView() → onActivityCreated()
+→ onStart() → onResume() → [ACTIVE]
+→ onPause() → onStop() → onDestroyView() → onDestroy() → onDetach()</pre>
+<ul style="margin-left: 15px;">
+<li>Google introduced Fragments because standard Activities were too "inflexible" for large tablet screens. A fragment allows you to design a small chunk of UI (like a sidebar) and easily reuse it across multiple activities.</li>
+<li>A single Activity can host multiple fragments on a tablet, or just one fragment on a phone.</li>
+<li><strong>Crucial Point:</strong> A Fragment cannot survive on its own! It must always be hosted inside an Activity. If the host Activity dies, all its Fragments die immediately.</li>
+</ul>
+
+<strong>Detailed Lifecycle Callback Sequence:</strong>
+<ul style="margin-left: 15px;">
+<li><code>onAttach()</code> — Triggered the moment the fragment connects to its host Activity.</li>
+<li><code>onCreate()</code> — Fragment does initial creation (but UI is not available yet!).</li>
+<li><code>onCreateView()</code> — <strong>Very Important:</strong> This is where the fragment inflates its XML layout to create its View.</li>
+<li><code>onActivityCreated()</code> — Triggers when the host Activity's <code>onCreate()</code> has totally finished executing.</li>
+<li><code>onStart()</code> & <code>onResume()</code> — Same as Activity (visible and interactive).</li>
+<li><code>onPause()</code> & <code>onStop()</code> — Same as Activity (partially hidden, then fully hidden).</li>
+<li><code>onDestroyView()</code> — The specific View created in <code>onCreateView</code> is destroyed to save resources.</li>
+<li><code>onDestroy()</code> — Fragment instance itself is destroyed.</li>
+<li><code>onDetach()</code> — Fragment is fully ripped away from the host Activity.</li>
+</ul>
+
+<strong>Fragment Transaction Logic:</strong>
+<p style="margin-left:15px">To physically put a Fragment onto the screen, you don't just "start" it. You must use a <code>FragmentManager</code> to begin a <code>FragmentTransaction</code>. Once open, you can <code>add()</code>, <code>replace()</code>, or <code>remove()</code> fragments, and finally call <code>commit()</code> to apply the change to the screen.</p>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-4">4/5 yrs</span> Spinner Control with UI Example</h3><span class="arrow">▼</span></div><div class="card-body">
+A <strong>Spinner</strong> is Android's version of a drop-down menu. It shows one selected value, and when clicked, opens a floating list of choices.
+
+<div style="margin: 16px 0;">
+  <strong>Visual UI Example:</strong><br>
+  <div style="margin-top:8px; border:2px solid #ccc; border-radius:4px; max-width:250px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; background:#fff; cursor:pointer; color:#333; box-shadow:0 2px 4px rgba(0,0,0,0.05); font-family:sans-serif">
+    <span style="font-size:16px;">Select your State...</span>
+    <span style="font-size:12px; transform:scaleY(0.7)">▼</span>
+  </div>
+  <div style="max-width:250px; background:#fff; border:1px solid #ddd; box-shadow:0 6px 12px rgba(0,0,0,0.15); border-radius:0 0 4px 4px; margin-top:-2px;">
+    <div style="padding:10px 14px; border-bottom:1px solid #f0f0f0; background:#f9fafb">Kerala</div>
+    <div style="padding:10px 14px; border-bottom:1px solid #f0f0f0">Tamil Nadu</div>
+    <div style="padding:10px 14px; border-bottom:1px solid #f0f0f0">Karnataka</div>
+  </div>
+</div>
+
+<strong>XML Syntax:</strong>
+<pre>&lt;Spinner android:id="@+id/spinner1"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:prompt="@string/prompt" /&gt;</pre>
+It must be populated using an <strong>Adapter</strong> (like ArrayAdapter) to supply the list options from an array. Use <code>setOnItemSelectedListener()</code> in Java to capture the user's click.
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-4">4/5 yrs</span> SQLite Database in Android</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>SQLite</strong> is the built-in, open-source relational database in Android. Because it is extremely lightweight, it requires no setup, no server, and no network to run.<br><br>
+
+<strong>Key Points for Essay:</strong>
+<ul style="margin-left: 15px;">
+<li>Every Android app can create its own private database. By default, other apps cannot access it due to Android's strict sandboxing.</li>
+<li>The database files are stored locally on the device in <code>/data/data/&lt;package_name&gt;/databases/</code>.</li>
+<li><strong>SQLiteOpenHelper:</strong> This is the most important helper class. You must extend it to manage database creation and versioning. You must override two methods:
+  <ul>
+    <li><code>onCreate()</code> — Called only once when the database is created for the first time. You write your <code>CREATE TABLE</code> SQL statements here.</li>
+    <li><code>onUpgrade()</code> — Called when you change the database version number. You drop old tables and create new ones here.</li>
+  </ul>
+</li>
+<li><strong>ContentValues:</strong> Instead of writing long SQL INSERT strings, Android provides <code>ContentValues</code>, which acts like a dictionary (Key-Value pairs) to safely put data into columns.</li>
+<li><strong>Cursor:</strong> When you execute a SELECT query, Android does not return an array. It returns a <code>Cursor</code> object. The Cursor starts before the first row, and you use <code>cursor.moveToNext()</code> to scroll through the data row by row.</li>
+</ul>
+
+<strong>The 4 CRUD Operations (Write this code!):</strong>
+<pre>// INSERT (Create)
+ContentValues values = new ContentValues();
+values.put("name", "John");
+db.insert("table1", null, values);
+
+// QUERY (Read)
+Cursor c = db.query("table1", null, null, null, null, null, null);
+
+// UPDATE
+db.update("table1", values, "_id=?", new String[]{"1"});
+
+// DELETE
+db.delete("table1", "_id=?", new String[]{"1"});</pre>
+</div></div>
+
+<div class="card open"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-4">4/5 yrs</span> Layout Managers (All Types) with Visuals</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>Key Points for Essay Introduction:</strong>
+<ul style="margin-left: 15px; margin-bottom: 12px;">
+<li>A layout in Android defines the visual structure for a user interface, such as the UI for an Activity or an app widget.</li>
+<li>You can declare a layout in two ways: 1) Declare UI elements in an XML file (the most common and recommended way), or 2) Instantiate layout elements at runtime in Java/Kotlin programmatically.</li>
+<li>Every layout class in Android inherits from the <code>ViewGroup</code> parent class. It acts as an invisible container that holds other Views (like buttons) or other ViewGroups.</li>
+</ul>
+
+<strong>1. LinearLayout</strong> — Arranges children in a single row (Horizontal) or single column (Vertical).
+<ul style="margin-left: 15px; font-size: 13px;"><li>Very easy to use for simple structures.</li><li>Uses the <code>android:layout_weight</code> attribute to divide remaining empty space proportionally between its children.</li></ul>
+<div style="background:#e2e8f0; padding:10px; border-radius:4px; max-width:200px; margin:8px 0;">
+  <div style="background:#3b82f6; color:white; padding:4px; text-align:center; margin-bottom:4px;">Button 1</div>
+  <div style="background:#3b82f6; color:white; padding:4px; text-align:center;">Button 2 (Stacked below)</div>
+</div>
+
+<strong>2. RelativeLayout</strong> — Positions children relative to each other (sibling to sibling) or relative to the parent boundaries.
+<ul style="margin-left: 15px; font-size: 13px;"><li>Excellent for complex layouts because it reduces nested <code>ViewGroups</code>, which improves performance.</li><li>Uses attributes like <code>layout_below</code>, <code>layout_toRightOf</code>, <code>layout_alignParentTop</code>, etc.</li></ul>
+<div style="background:#e2e8f0; padding:10px; border-radius:4px; max-width:200px; height:80px; position:relative; margin:8px 0;">
+  <div style="background:#ef4444; color:white; padding:4px; position:absolute; top:4px; left:4px; font-size:11px;">Top Left</div>
+  <div style="background:#10b981; color:white; padding:4px; position:absolute; bottom:4px; right:4px; font-size:11px;">Bottom Right</div>
+</div>
+
+<strong>3. TableLayout</strong> — Organizes children into rows and columns, similar to an HTML table.
+<ul style="margin-left: 15px; font-size: 13px;"><li>You define rows using the <code>&lt;TableRow&gt;</code> tag. The number of columns is determined by the row with the most cells.</li></ul>
+<div style="background:#e2e8f0; padding:10px; border-radius:4px; max-width:200px; margin:8px 0; display:table; width:100%; border-spacing:4px">
+  <div style="display:table-row"><div style="display:table-cell; background:#8b5cf6; height:20px; width:50%"></div><div style="display:table-cell; background:#6366f1; width:50%"></div></div>
+  <div style="display:table-row"><div style="display:table-cell; background:#8b5cf6; height:20px"></div><div style="display:table-cell; background:#6366f1"></div></div>
+</div>
+
+<strong>4. FrameLayout</strong> — Designed to block out an area on the screen to display a single item.
+<ul style="margin-left: 15px; font-size: 13px;"><li>If you add multiple children, they will all stack on top of each other in the top-left corner.</li><li>Generally used to hold fragments dynamically!</li></ul>
+
+<strong>5. GridLayout</strong> — A more modern Grid of rows and columns introduced in Android 4.0.
+<ul style="margin-left: 15px; font-size: 13px;"><li>More powerful than TableLayout. Uses <code>layout_row</code> and <code>layout_column</code> to directly place items anywhere in the grid.</li></ul>
+<div class="tip-box"><strong>Exam Tip:</strong> Asked as essay "Explain different types of layouts in detail". Write the introduction bullet points first, then explain all 5 layouts, mentioning the specific XML attributes they use!</div>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-4">4/5 yrs</span> Content Providers Structure</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>What is a Content Provider? (Write these points)</strong>
+<ul style="margin-left: 15px; margin-bottom: 12px;">
+<li>In Android, every application's database (like SQLite) is strictly private to that application because of Android's security sandbox. App A cannot read App B's database directly.</li>
+<li>A <strong>Content Provider</strong> is a specialized Android component used to securely share data from one application to another on request.</li>
+<li>It acts as an abstraction layer (like a REST API) between your data repository and other applications.</li>
+<li>The best example is the native "Contacts" application. It uses a Content Provider so that apps like WhatsApp or TrueCaller can read your phone's contact list securely.</li>
+</ul>
+
+<strong>Understanding Content URIs (Draw This!):</strong>
+<div style="background:#1e293b; color:#f8fafc; padding:15px; border-radius:8px; font-family:monospace; margin:10px 0; overflow-x:auto;">
+  <span style="color:#fbbf24">content://</span><span style="color:#38bdf8">com.android.contacts</span>/<span style="color:#a3e635">contacts</span>/<span style="color:#f472b6">23</span><br><br>
+  <span style="color:#fbbf24">content://</span> = Standard Prefix (Identifies this as a content URI)<br>
+  <span style="color:#38bdf8">com.android...</span> = Authority (The globally unique name of the provider)<br>
+  <span style="color:#a3e635">/contacts</span> = Data Path (Which specific table or collection of data)<br>
+  <span style="color:#f472b6">/23</span> = ID (Specific row/item - Optional. If omitted, refers to whole table)
+</div>
+
+<strong>How to Use It:</strong>
+<ul style="margin-left: 15px; margin-bottom: 12px;">
+<li><strong>To provide data:</strong> You create a class that extends <code>ContentProvider</code> and override the 6 required methods (<code>onCreate()</code>, <code>query()</code>, <code>insert()</code>, <code>update()</code>, <code>delete()</code>, <code>getType()</code>). You MUST declare it in the <code>AndroidManifest.xml</code> using the <code>&lt;provider&gt;</code> tag.</li>
+<li><strong>To consume data:</strong> You don't use the provider directly. You use a <code>ContentResolver</code> object (accessed via <code>getContentResolver()</code>). The resolver takes the URI and finds the right provider in the OS to handle your request.</li>
+</ul>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-4">4/5 yrs</span> Toast exactly with UI Example</h3><span class="arrow">▼</span></div><div class="card-body">
+A <strong>Toast</strong> is a transient alert message that appears briefly at the bottom of the screen and disappears automatically. It cannot be clicked!
+
+<div style="margin: 16px 0; display:flex; justify-content:center;">
+  <strong>What it looks like to the user:</strong><br>
+  <div style="background:#333; color:white; padding:12px 24px; border-radius:30px; font-size:14px; box-shadow:0 4px 6px rgba(0,0,0,0.3); max-width:max-content; margin-top:10px; font-family:sans-serif; opacity:0.9">
+    Message Sent Successfully
+  </div>
+</div>
+
+<strong>Code:</strong>
+<pre>Toast.makeText(context, "Message Sent Successfully", Toast.LENGTH_SHORT).show();</pre>
+Parameters:<br>
+1. <strong>Context</strong>: The current activity (<code>this</code>)<br>
+2. <strong>Text</strong>: The string to show<br>
+3. <strong>Duration</strong>: <code>Toast.LENGTH_SHORT</code> (~2 sec) or <code>Toast.LENGTH_LONG</code> (~3.5 sec)<br>
+<span style="color:#ef4444; font-weight:bold;">Don't forget .show() at the end or nothing happens!</span>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-4">4/5 yrs</span> Pending Intent</h3><span class="arrow">▼</span></div><div class="card-body">
+A <strong>PendingIntent</strong> wraps an Intent for future execution by another application. Common uses: Alarm Manager, Notification actions.
+<pre>PendingIntent pi = PendingIntent.getActivity(
+    context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT);</pre>
+It grants permission to execute the wrapped intent as if it were from your app.
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-4">4/5 yrs</span> Menus in Android (All Types)</h3><span class="arrow">▼</span></div><div class="card-body">
+Menus are a common user interface component in many types of applications perfectly suited for placing less frequently used actions. Android offers several menu types:<br><br>
+
+<strong>1. Options Menu (The Main Menu)</strong>
+<ul style="margin-left: 15px; font-size: 13px;">
+<li>This is the primary collection of menu items for an Activity. It's usually accessed by clicking the three-dot "overflow" icon on the Action Bar.</li>
+<li>Created by overriding <code>onCreateOptionsMenu(Menu menu)</code> in your Activity, where you inflate your XML menu file.</li>
+<li>Click events are handled by overriding <code>onOptionsItemSelected(MenuItem item)</code>.</li>
+</ul>
+
+<strong>2. Context Menu (The "Right-Click" Menu)</strong>
+<ul style="margin-left: 15px; font-size: 13px;">
+<li>A floating menu that appears only when the user performs a <strong>long-click</strong> (touch and hold) on an element.</li>
+<li>Used commonly in lists — like long-clicking an email to get a "Delete, Replay, Forward" menu.</li>
+<li>Created by calling <code>registerForContextMenu(view)</code> on the UI element, and overriding <code>onCreateContextMenu()</code>.</li>
+</ul>
+
+<strong>3. Popup Menu</strong>
+<ul style="margin-left: 15px; font-size: 13px;">
+<li>A modal menu anchored strictly to a specific View (like clicking a small down-arrow button). It provides an overflow of actions related exactly to that specific content view.</li>
+</ul>
+
+<strong>4. Submenu</strong>
+<ul style="margin-left: 15px; font-size: 13px;">
+<li>A nested, secondary menu hidden inside the Options Menu. Android does not allow submenus to be nested inside other submenus!</li>
+</ul>
+
+<strong>XML Menu Syntax (Draw this code in the exam!):</strong>
+<pre>&lt;menu xmlns:android="http://schemas.android.com/apk/res/android"&gt;
+  &lt;item android:id="@+id/settings_item"
+    android:title="Settings"
+    android:icon="@drawable/ic_settings"
+    android:showAsAction="ifRoom" /&gt;
+&lt;/menu&gt;</pre>
+<div class="tip-box"><strong>Exam Tip:</strong> "Explain different menus in android" is a guaranteed 10-mark ESSAY question. Write the bullet points for Options Menu and Context Menu clearly, explain how they are triggered (Options = top bar click, Context = long press) and write the XML block!</div>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-4">4/5 yrs</span> Android Software Stack / Architecture</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>Introduction:</strong>
+Android is built using a layered architecture, similar to a cake with 5 layers. Each layer relies on the layer exactly below it to function.
+
+<ol style="margin-left: 20px;">
+<li><strong>Linux Kernel (The Foundation)</strong>
+  <ul style="margin-bottom: 10px;">
+    <li>At the very bottom, Android is built on top of the open-source Linux Kernel.</li>
+    <li>It acts as an abstraction layer between the hardware and the rest of the software stack.</li>
+    <li>It is responsible for low-level tasks: Audio Drivers, Camera Drivers, Display Drivers, Memory Management, and Power Management.</li>
+  </ul>
+</li>
+<li><strong>Native Libraries (The Plumbing)</strong>
+  <ul style="margin-bottom: 10px;">
+    <li>Written in C/C++. These libraries handle the heavy processing tasks that the system needs.</li>
+    <li><strong>WebKit:</strong> The browser engine used to display web pages.</li>
+    <li><strong>SQLite:</strong> The lightweight database engine used for data storage.</li>
+    <li><strong>OpenGL:</strong> Used to render high-performance 2D and 3D graphics for games.</li>
+    <li><strong>FreeType:</strong> Used to render bitmap and vector fonts on the screen.</li>
+  </ul>
+</li>
+<li><strong>Android Runtime (The Engine)</strong>
+  <ul style="margin-bottom: 10px;">
+    <li>Located at the same level as the libraries. It is what actually runs the code.</li>
+    <li><strong>Dalvik Virtual Machine (DVM) / ART:</strong> Optimized JVM for mobile devices that uses <code>.dex</code> files to save RAM and battery.</li>
+    <li><strong>Core Java Libraries:</strong> Provides standard Java features (Data structures, File I/O, Network access).</li>
+  </ul>
+</li>
+<li><strong>Application Framework (The Tools)</strong>
+  <ul style="margin-bottom: 10px;">
+    <li>This layer provides all the high-level classes that developers (like you) use to build apps.</li>
+    <li><strong>Activity Manager:</strong> Controls the lifecycle of applications.</li>
+    <li><strong>Content Providers:</strong> Allows apps to publish and share data with other apps.</li>
+    <li><strong>View System:</strong> Buttons, Lists, TextViews to build the UI.</li>
+    <li><strong>Notification Manager:</strong> Allows apps to show custom alerts in the status bar.</li>
+  </ul>
+</li>
+<li><strong>Applications (The Top Layer)</strong>
+  <ul style="margin-bottom: 10px;">
+    <li>This is the topmost layer that the user interacts with directly.</li>
+    <li>It includes native/built-in apps (Browser, Camera, Contacts, SMS) and third-party apps downloaded from the Play Store (WhatsApp, Instagram, your own apps).</li>
+  </ul>
+</li>
+</ol>
+<div class="tip-box"><strong>Exam Tip:</strong> Always draw the 5 blocks stacked on top of each other! Do not just write paragraphs. A diagram here guarantees full marks.</div>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-4">4/5 yrs</span> Shared Preferences</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>SharedPreferences</strong> stores key-value pairs persistently. Best for small amounts of data (settings, preferences).
+<pre>// Save
+SharedPreferences sp = getSharedPreferences("MyPrefs", MODE_PRIVATE);
+SharedPreferences.Editor editor = sp.edit();
+editor.putString("username", "John");
+editor.apply();
+
+// Read
+String name = sp.getString("username", "default");</pre>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-3">3/5 yrs</span> ListView</h3><span class="arrow">▼</span></div><div class="card-body">
+Displays a vertically scrollable list. Extend <code>ListActivity</code> and use <code>setListAdapter()</code> with an adapter. Handle clicks with <code>onListItemClick()</code>. Can have clickable items and additional controls.
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-3">3/5 yrs</span> What is Emulator / AVD?</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>Emulator</strong> mimics an Android device on PC for testing apps without physical device. Based on ARM processor simulation.<br>
+<strong>AVD (Android Virtual Device)</strong> represents a device configuration for the emulator. Limitations: No USB, camera capture, Bluetooth, Wi-Fi, NFC, battery simulation.<br>
+<strong>ADT (Android Development Tools)</strong> is an Eclipse plug-in for Android development.
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-3">3/5 yrs</span> Resources in Android (Types)</h3><span class="arrow">▼</span></div><div class="card-body">
+Resources are files/values bound to an app without recompiling. Stored in <code>/res/</code> folder. Auto-generates IDs in <code>R.java</code>.<br><br>
+<strong>Types:</strong> Strings, String Arrays, Plurals, Colors, Dimensions (px, dp, sp, in, mm, pt), Images/Drawables, Layouts, Menus, XML, Raw files.<br><br>
+<strong>Reference syntax:</strong> <code>@[package:]type/name</code> (e.g., <code>@string/hello</code>, <code>@drawable/icon</code>)
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-3">3/5 yrs</span> Cursor in Android</h3><span class="arrow">▼</span></div><div class="card-body">
+A <strong>Cursor</strong> is a collection of rows returned from a database query. Random access (forward, backward, jump).
+<pre>if (cur.moveToFirst()) {
+  int nameCol = cur.getColumnIndex("name");
+  do {
+    String name = cur.getString(nameCol);
+  } while (cur.moveToNext());
+}</pre>
+Key methods: <code>moveToFirst()</code>, <code>moveToNext()</code>, <code>getCount()</code>, <code>getColumnIndex()</code>, <code>isAfterLast()</code>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-3">3/5 yrs</span> Service in Android</h3><span class="arrow">▼</span></div><div class="card-body">
+A <strong>Service</strong> runs in the background without UI. Two types:<br>
+<strong>1. Local Service</strong> — Accessible only by the hosting application<br>
+<strong>2. Remote Service</strong> — Accessible by other applications on the device<br>
+Services are for long-running operations: music playback, network operations, etc.
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-3">3/5 yrs</span> AndroidManifest.xml</h3><span class="arrow">▼</span></div><div class="card-body">
+Defines contents and behavior of the app: activities, services, content providers, intent receivers, permissions, features. Every app MUST have this file.
+<pre>&lt;manifest package="com.example.app"&gt;
+  &lt;uses-permission android:name="android.permission.INTERNET"/&gt;
+  &lt;application&gt;
+    &lt;activity android:name=".MainActivity"&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name="android.intent.action.MAIN"/&gt;
+        &lt;category android:name="android.intent.category.LAUNCHER"/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/activity&gt;
+  &lt;/application&gt;
+&lt;/manifest&gt;</pre>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-3">3/5 yrs</span> Adapter in Android</h3><span class="arrow">▼</span></div><div class="card-body">
+An <strong>Adapter</strong> bridges data and list controls (ListView, GridView, Spinner). It manages data and creates child views.<br>
+<strong>Types:</strong> ArrayAdapter, SimpleCursorAdapter, BaseAdapter (custom).<br>
+List controls extend <code>AdapterView</code> which extends <code>ViewGroup</code>.
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-3">3/5 yrs</span> ACTION_PICK & ACTION_VIEW & GET_CONTENT</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>ACTION_VIEW</strong> — Generic display action. Android uses data URI scheme to determine which app to open.<br>
+<strong>ACTION_PICK</strong> — Opens a list for user to pick one item. Returns URI of selected item via <code>startActivityForResult()</code>.<br>
+<strong>ACTION_GET_CONTENT</strong> — Like PICK but specifies MIME type. Android finds activities that can create/choose items of that type.
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3><span class="freq freq-2">Others</span> APK, FreeType, WebKit, SDK, GridView, GridLayout</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>APK</strong> — Android Package Kit, the file format for distributing/installing Android apps.<br>
+<strong>FreeType</strong> — C library for font rendering in Android's native libraries layer.<br>
+<strong>WebKit</strong> — Browser engine library (powers Chrome & Safari). Responsible for browser support in Android.<br>
+<strong>SDK</strong> — Software Development Kit. Android SDK includes tools, emulator, APIs, and documentation.<br>
+<strong>GridView</strong> — A view that displays items in a 2D scrollable grid. Uses ListAdapter.<br>
+<strong>GridLayout</strong> — A layout manager (Android 4.0+) that places views in a grid. Easier than TableLayout. Uses layout_row, layout_column.
+<br><strong>Activity Manager</strong> — Manages the lifecycle of activities and provides navigation back stack.<br>
+<strong>Notification Manager</strong> — Allows apps to notify users via status bar notifications.
+</div></div>
+</section>
+
+<!-- STUDY CHECKLIST -->
+<section id="checklist">
+<div class="section-title">✅ Study Checklist</div>
+<p style="font-size:13px;color:var(--muted);margin-bottom:16px">Check off topics as you study. Progress saves automatically!</p>
+<div id="checklistContainer"></div>
+</section>
+
+<!-- PYQ FREQUENCY TABLE -->
+<section id="pyq-freq">
+<div class="section-title">📊 PYQ Frequency Analysis</div>
+<p style="font-size:13px;color:var(--muted);margin-bottom:12px">
+<span class="year-dot y21"></span> 2021 
+<span class="year-dot y22"></span> 2022 
+<span class="year-dot y23"></span> 2023 
+<span class="year-dot y24"></span> 2024 
+<span class="year-dot y25"></span> 2025
+</p>
+<input type="text" class="search-box" placeholder="🔍 Search questions..." oninput="filterTable(this.value)">
+<table class="pyq-table" id="pyqTable">
+<thead><tr><th>Topic</th><th>Years Asked</th><th>Section</th><th>Freq</th></tr></thead>
+<tbody>
+<tr><td>Activity / What is Activity</td><td><span class="year-dot y22"></span><span class="year-dot y24"></span></td><td>A</td><td><span class="freq freq-3">2</span></td></tr>
+<tr><td>Activity Lifecycle</td><td><span class="year-dot y21"></span><span class="year-dot y22"></span><span class="year-dot y23"></span><span class="year-dot y24"></span><span class="year-dot y25"></span></td><td>B/C</td><td><span class="freq freq-5">5</span></td></tr>
+<tr><td>DVM / Dalvik VM</td><td><span class="year-dot y22"></span><span class="year-dot y24"></span><span class="year-dot y25"></span></td><td>A</td><td><span class="freq freq-4">3</span></td></tr>
+<tr><td>OHA</td><td><span class="year-dot y24"></span><span class="year-dot y25"></span></td><td>A</td><td><span class="freq freq-3">2</span></td></tr>
+<tr><td>Intent / Implicit Intent</td><td><span class="year-dot y21"></span><span class="year-dot y22"></span><span class="year-dot y23"></span><span class="year-dot y24"></span><span class="year-dot y25"></span></td><td>A/B</td><td><span class="freq freq-5">5</span></td></tr>
+<tr><td>Pending Intent</td><td><span class="year-dot y21"></span><span class="year-dot y23"></span><span class="year-dot y24"></span></td><td>A/B</td><td><span class="freq freq-4">3</span></td></tr>
+<tr><td>Fragment & Lifecycle</td><td><span class="year-dot y21"></span><span class="year-dot y22"></span><span class="year-dot y23"></span><span class="year-dot y24"></span><span class="year-dot y25"></span></td><td>A/B/C</td><td><span class="freq freq-5">5</span></td></tr>
+<tr><td>Spinner</td><td><span class="year-dot y21"></span><span class="year-dot y22"></span><span class="year-dot y24"></span><span class="year-dot y25"></span></td><td>A/B</td><td><span class="freq freq-5">4</span></td></tr>
+<tr><td>Toast</td><td><span class="year-dot y22"></span><span class="year-dot y23"></span><span class="year-dot y24"></span></td><td>A/B</td><td><span class="freq freq-4">3</span></td></tr>
+<tr><td>SQLite Database</td><td><span class="year-dot y21"></span><span class="year-dot y22"></span><span class="year-dot y23"></span><span class="year-dot y24"></span></td><td>A/B/C</td><td><span class="freq freq-5">4</span></td></tr>
+<tr><td>Structure of Android App</td><td><span class="year-dot y21"></span><span class="year-dot y22"></span><span class="year-dot y23"></span><span class="year-dot y24"></span></td><td>B/C</td><td><span class="freq freq-5">4</span></td></tr>
+<tr><td>Content Providers</td><td><span class="year-dot y21"></span><span class="year-dot y23"></span><span class="year-dot y24"></span></td><td>A/B</td><td><span class="freq freq-4">3</span></td></tr>
+<tr><td>Layouts (All Types)</td><td><span class="year-dot y21"></span><span class="year-dot y22"></span><span class="year-dot y23"></span><span class="year-dot y24"></span><span class="year-dot y25"></span></td><td>A/B/C</td><td><span class="freq freq-5">5</span></td></tr>
+<tr><td>Menus (All Types)</td><td><span class="year-dot y21"></span><span class="year-dot y22"></span><span class="year-dot y23"></span><span class="year-dot y25"></span></td><td>A/B/C</td><td><span class="freq freq-5">4</span></td></tr>
+<tr><td>ListView</td><td><span class="year-dot y21"></span><span class="year-dot y23"></span><span class="year-dot y25"></span></td><td>B/C</td><td><span class="freq freq-4">3</span></td></tr>
+<tr><td>Shared Preferences</td><td><span class="year-dot y21"></span><span class="year-dot y23"></span><span class="year-dot y24"></span></td><td>A/B</td><td><span class="freq freq-4">3</span></td></tr>
+<tr><td>Cursor in Android</td><td><span class="year-dot y22"></span><span class="year-dot y25"></span></td><td>A/B</td><td><span class="freq freq-3">2</span></td></tr>
+<tr><td>Emulator / AVD</td><td><span class="year-dot y22"></span><span class="year-dot y23"></span><span class="year-dot y25"></span></td><td>A</td><td><span class="freq freq-4">3</span></td></tr>
+<tr><td>ADT</td><td><span class="year-dot y22"></span><span class="year-dot y24"></span></td><td>A</td><td><span class="freq freq-3">2</span></td></tr>
+<tr><td>AndroidManifest.xml</td><td><span class="year-dot y22"></span><span class="year-dot y24"></span></td><td>A</td><td><span class="freq freq-3">2</span></td></tr>
+<tr><td>Resources (Types)</td><td><span class="year-dot y21"></span><span class="year-dot y23"></span><span class="year-dot y25"></span></td><td>A/C</td><td><span class="freq freq-4">3</span></td></tr>
+<tr><td>Adapter</td><td><span class="year-dot y21"></span><span class="year-dot y24"></span></td><td>B</td><td><span class="freq freq-3">2</span></td></tr>
+<tr><td>Service</td><td><span class="year-dot y24"></span></td><td>B</td><td><span class="freq freq-2">1</span></td></tr>
+<tr><td>ACTION_PICK / GET_CONTENT</td><td><span class="year-dot y23"></span><span class="year-dot y25"></span></td><td>A</td><td><span class="freq freq-3">2</span></td></tr>
+<tr><td>Date & Time Controls</td><td><span class="year-dot y25"></span></td><td>B</td><td><span class="freq freq-2">1</span></td></tr>
+<tr><td>SearchView</td><td><span class="year-dot y25"></span></td><td>B</td><td><span class="freq freq-2">1</span></td></tr>
+<tr><td>GridView / GridLayout</td><td><span class="year-dot y24"></span><span class="year-dot y25"></span></td><td>A</td><td><span class="freq freq-3">2</span></td></tr>
+<tr><td>FreeType</td><td><span class="year-dot y25"></span></td><td>A</td><td><span class="freq freq-2">1</span></td></tr>
+<tr><td>WebKit</td><td><span class="year-dot y25"></span></td><td>A</td><td><span class="freq freq-2">1</span></td></tr>
+<tr><td>APK</td><td><span class="year-dot y25"></span></td><td>A</td><td><span class="freq freq-2">1</span></td></tr>
+<tr><td>Dialog Fragment</td><td><span class="year-dot y21"></span></td><td>C/D</td><td><span class="freq freq-2">1</span></td></tr>
+<tr><td>Color Handling</td><td><span class="year-dot y21"></span></td><td>B</td><td><span class="freq freq-2">1</span></td></tr>
+<tr><td>Notification Manager</td><td><span class="year-dot y25"></span></td><td>A</td><td><span class="freq freq-2">1</span></td></tr>
+<tr><td>Activity Manager</td><td><span class="year-dot y25"></span></td><td>A</td><td><span class="freq freq-2">1</span></td></tr>
+<tr><td>Android Runtime</td><td><span class="year-dot y25"></span></td><td>A</td><td><span class="freq freq-2">1</span></td></tr>
+<tr><td>MapView Control</td><td><span class="year-dot y23"></span></td><td>A</td><td><span class="freq freq-2">1</span></td></tr>
+</tbody>
+</table>
+</section>
+
+<!-- 2-DAY STUDY PLAN -->
+<section id="pyq-year">
+<div class="section-title">📅 2-Day Study Plan</div>
+
+<div class="card open"><div class="card-header" onclick="toggle(this)"><h3>📖 Day 1 (Today) — Core Concepts & Most Repeated</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>Morning (3-4 hrs):</strong>
+<ul>
+<li>✅ Android Platform, Software Stack, History (Module 1)</li>
+<li>✅ Activity & Activity Lifecycle (draw the diagram!)</li>
+<li>✅ Structure of Android Application</li>
+<li>✅ DVM, OHA, APK, ADT, AVD, Emulator, SDK</li>
+<li>✅ AndroidManifest.xml</li>
+</ul>
+<strong>Afternoon (3-4 hrs):</strong>
+<ul>
+<li>✅ Intents — Explicit vs Implicit, ACTION_VIEW, ACTION_PICK, GET_CONTENT</li>
+<li>✅ Pending Intent</li>
+<li>✅ Content Providers — URI structure, CRUD operations</li>
+<li>✅ Cursor navigation</li>
+<li>✅ SQLite Database — CRUD with code examples</li>
+<li>✅ Resources — all types (strings, colors, dimensions, images, plurals)</li>
+</ul>
+<strong>Night (2-3 hrs):</strong>
+<ul>
+<li>✅ Shared Preferences</li>
+<li>✅ Toast</li>
+<li>✅ Service (Local & Remote)</li>
+<li>✅ Review all "Most Repeated" cards above</li>
+</ul>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>📖 Day 2 (Tomorrow) — UI, Menus, Fragments & Revision</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>Morning (3-4 hrs):</strong>
+<ul>
+<li>✅ All Layout Managers (Linear, Relative, Table, Frame, Grid) with XML</li>
+<li>✅ Common Controls — TextView, EditText, Button, ImageButton, ToggleButton, CheckBox, RadioButton, ImageView</li>
+<li>✅ Spinner, ListView, GridView, Gallery</li>
+<li>✅ Date/Time controls, MapView</li>
+<li>✅ Adapters — purpose and types</li>
+</ul>
+<strong>Afternoon (3-4 hrs):</strong>
+<ul>
+<li>✅ All Menus — Options, Context, Popup, Submenu, Icon, XML menu, Dynamic menu</li>
+<li>✅ Fragments — lifecycle, transaction, back stack, FragmentManager</li>
+<li>✅ Dialog Fragments</li>
+<li>✅ Action Bar — tabbed, list, standard navigation</li>
+<li>✅ SearchView in Action Bar</li>
+</ul>
+<strong>Night (2-3 hrs) — REVISION:</strong>
+<ul>
+<li>✅ Revise ALL "Most Repeated" questions</li>
+<li>✅ Practice writing lifecycle diagrams from memory</li>
+<li>✅ Review code snippets for Intent, SQLite, Cursor, Toast</li>
+<li>✅ Sleep well! 😴</li>
+</ul>
+</ul>
+</div></div>
+</section>
+</div> <!-- close view-dashboard -->
+
+<!-- EXAM QUESTIONS TAB -->
+<div id="view-pyq" class="tab-content">
+<div class="hero">
+<h2>📝 Previous Year Exam Questions</h2>
+<p>Here you can review just the direct questions asked from 2021 to 2025.</p>
+</div>
+<div class="tip-box">
+<strong>Teacher's Advice:</strong> Most of your PYQ analysis is automatically tracked on the <strong>Dashboard</strong> under "PYQ Frequency Analysis". Use the Dashboard to see which questions repeat the most! Look at the 🔥 Most Repeated Questions list for the highest probability topics!
+</div>
+</div> <!-- close view-pyq -->
+
+<!-- MODULE 1 TAB -->
+<div id="view-m1" class="tab-content">
+<div class="hero">
+<h2>📘 Module 1: Android Platform & Architecture</h2>
+<p>Easy-to-understand teacher notes. No complex jargon.</p>
+</div>
+
+<div class="card open"><div class="card-header" onclick="toggle(this)"><h3>1. The "Layered Cake" Architecture</h3><span class="arrow">▼</span></div><div class="card-body">
+Android is built in 5 distinct layers. Imagine building a house:<br><br>
+<strong>1. Linux Kernel (Foundation)</strong><br>
+At the bottom, Android is basically Linux! It handles hardware (camera, wifi), memory, and power management. You never see this part.<br><br>
+<strong>2. Libraries (Plumbing)</strong><br>
+Written in C/C++. Think of these as the engine components: <code>SQLite</code> for database, <code>WebKit</code> for browser rendering, <code>FreeType</code> for fonts, <code>OpenGL</code> for graphics.<br><br>
+<strong>3. Android Runtime (Engine)</strong><br>
+Contains Core Java Libraries and the <strong>DVM (Dalvik Virtual Machine)</strong>. This is what actually runs your app's code.<br><br>
+<strong>4. App Framework (Rooms)</strong><br>
+The tools you as a developer use: Activity Manager, Notification Manager, Content Providers.<br><br>
+<strong>5. Applications (Furniture)</strong><br>
+The top layer. The exact apps users interact with (Contacts, Browser, your app).
+<div class="tip-box"><strong>Teacher's Secret:</strong> If they ask "Explain Android Architecture", DRAW THE DIAGRAM. Stack 5 boxes on top of each other just like the list above!</div>
+</div></div>
+
+<div class="card open"><div class="card-header" onclick="toggle(this)"><h3>2. Dalvik Virtual Machine (DVM) vs JVM</h3><span class="arrow">▼</span></div><div class="card-body">
+Normally, Java code runs on a <strong>JVM</strong> (Java Virtual Machine). But phones have low battery and low RAM. Google couldn't use a heavy JVM. So they built the <strong>DVM</strong>.<br><br>
+<ul>
+<li>Takes Java <code>.class</code> files and converts them into <code>.dex</code> (Dalvik Executable) files.</li>
+<li><code>.dex</code> files are much smaller and optimized for mobile devices.</li>
+<li>Every single Android app runs in its own isolated DVM instance (for security - if one app crashes, others don't).</li>
+</ul>
+</div></div>
+
+<div class="card open"><div class="card-header" onclick="toggle(this)"><h3>3. The 4 Fundamental Building Blocks</h3><span class="arrow">▼</span></div><div class="card-body">
+An Android app isn't just one "thing". It's built using 4 main components. You must know these perfectly:<br><br>
+<strong>1. Activity:</strong> A single screen with a user interface. (e.g., The Login Screen).<br>
+<strong>2. Service:</strong> Runs in the background with NO UI. (e.g., Playing Spotify music while you are in another app).<br>
+<strong>3. Broadcast Receiver:</strong> Listens for system-wide announcements. (e.g., "Battery is Low!", "SMS Received!").<br>
+<strong>4. Content Provider:</strong> Shares data securely between different apps. (e.g., WhatsApp reading your Contacts).<br><br>
+<em>(Also remember <strong>Intent</strong>: the messaging object that connects these 4 components together).</em>
+</div></div>
+
+<div class="card open"><div class="card-header" onclick="toggle(this)"><h3>4. The Activity Lifecycle (Memory Trick)</h3><span class="arrow">▼</span></div><div class="card-body">
+Think of an Activity like a person's day: Waking up, going to work, taking a break, and going to sleep.<br><br>
+<ul>
+<li><code>onCreate()</code>: You just woke up. You set up your layout here using <code>setContentView()</code>.</li>
+<li><code>onStart()</code>: You are getting ready, soon to be visible.</li>
+<li><code>onResume()</code>: You are actively working (app is in foreground, user is tapping buttons).</li>
+<li><code>onPause()</code>: Someone called you. You are partially distracted. (A transparent dialog is over the app).</li>
+<li><code>onStop()</code>: You went to another room. (Activity is fully hidden behind another app).</li>
+<li><code>onDestroy()</code>: You went to sleep. (Activity is killed from memory).</li>
+</ul>
+<div class="tip-box"><strong>Teacher's Secret:</strong> The sequence is: <strong>Create → Start → Resume → (Running) → Pause → Stop → Destroy</strong>. Memorize it and draw the diagram!</div>
+</div></div>
+</div> <!-- close view-m1 -->
+
+<!-- MODULE 2 TAB -->
+<div id="view-m2" class="tab-content">
+<div class="hero">
+<h2>📙 Module 2: Resources, Intents & Databases</h2>
+<p>Understanding how apps communicate and store data securely.</p>
+</div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>1. Resources (`res/` folder)</h3><span class="arrow">▼</span></div><div class="card-body">
+In Android, we DO NOT hardcode text, colors, or images directly in Java code. We put them in the <code>res/</code> directory.<br>
+Why? Because it makes the app easy to translate (English to French) and adapt to different screen sizes.<br><br>
+<ul>
+<li><strong>strings.xml</strong>: <code>&lt;string name="app_name"&gt;My App&lt;/string&gt;</code></li>
+<li><strong>colors.xml</strong>: <code>&lt;color name="red"&gt;#FF0000&lt;/color&gt;</code></li>
+<li><strong>dimens.xml</strong>: <code>&lt;dimen name="padding"&gt;16dp&lt;/dimen&gt;</code></li>
+<li><strong>drawable/</strong>: PNGs, JPGs, or XML shapes.</li>
+</ul>
+<div class="tip-box"><strong>The R.java File:</strong> When you create an XML resource, Android automatically generates an ID in a file called <code>R.java</code>. You use it in Java like <code>R.string.app_name</code>. Never edit it manually!</div>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>2. Intents (The Messengers)</h3><span class="arrow">▼</span></div><div class="card-body">
+Think of an <strong>Intent</strong> as a letter you send to the Android system to make something happen. There are two types:<br><br>
+<strong>A. Explicit Intent</strong><br>
+Like sending a letter to a specific address. You know EXACTLY which Activity you want to open. Used to navigate inside your own app.
+<pre>Intent intent = new Intent(this, SecondActivity.class);
+startActivity(intent);</pre>
+
+<strong>B. Implicit Intent</strong><br>
+Like shouting "I want someone to take a photo!" You declare an <strong>ACTION</strong>, and Android finds the right app for it.
+<pre>Intent intent = new Intent(Intent.ACTION_VIEW);
+intent.setData(Uri.parse("http://google.com"));
+startActivity(intent); // Opens Chrome or default browser</pre>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>3. SQLite Database (Local Storage)</h3><span class="arrow">▼</span></div><div class="card-body">
+Android has a built-in SQL database system. It's tiny, needs no servers, and is completely private to the phone.<br><br>
+<ul>
+<li><strong>SQLiteOpenHelper:</strong> The helper class used to create the DB. You MUST override <code>onCreate()</code> (to build tables) and <code>onUpgrade()</code> (to migrate schema).</li>
+<li><strong>ContentValues:</strong> A dictionary object used to put data into columns before inserting (e.g., <code>values.put("name", "John")</code>).</li>
+<li><strong>Cursor:</strong> When you run a SELECT query, the result is a Cursor. It lets you scroll through the data row by row using <code>moveToNext()</code>.</li>
+</ul>
+<div class="tip-box"><strong>Teacher's Strategy:</strong> For SQLite questions, write down the 4 operations: <strong>db.insert()</strong>, <strong>db.query()</strong>, <strong>db.update()</strong>, <strong>db.delete()</strong>.</div>
+</div></div>
+</div> <!-- close view-m2 -->
+
+<!-- MODULE 3 TAB -->
+<div id="view-m3" class="tab-content">
+<div class="hero">
+<h2>📗 Module 3: UI Controls & Layouts</h2>
+<p>Arranging what the user actually sees on the screen.</p>
+</div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>1. Layout Managers (Arranging Things)</h3><span class="arrow">▼</span></div><div class="card-body">
+A Layout is an invisible container that tells its children (buttons, text) how to position themselves.<br><br>
+<strong>LinearLayout:</strong> Arranges elements in a single row (Horizontal) or single column (Vertical). Uses <code>layout_weight</code> to distribute extra space.<br><br>
+<strong>RelativeLayout:</strong> Elements are placed relative to each other. (e.g., "Put Button 2 exactly below Button 1" using <code>layout_below</code>).<br><br>
+<strong>FrameLayout:</strong> The simplest layout. Elements are stacked on top of each other. Great for showing a single image or fragment.<br><br>
+<strong>TableLayout:</strong> Works like an HTML table with rows and columns. Uses <code>&lt;TableRow&gt;</code>.<br><br>
+<strong>GridLayout:</strong> Uses grid cells. Uses <code>layout_row</code> and <code>layout_column</code>.
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>2. Common UI Controls</h3><span class="arrow">▼</span></div><div class="card-body">
+<ul>
+<li><strong>TextView:</strong> Like an HTML label. User cannot edit it.</li>
+<li><strong>EditText:</strong> Used to take user input (keyboard pops up).</li>
+<li><strong>Button:</strong> For clicks. Attach an <code>OnClickListener</code>.</li>
+<li><strong>CheckBox:</strong> Multiple choice. User can enable/disable many independent options.</li>
+<li><strong>RadioButton:</strong> Single choice. Must be placed inside a <code>RadioGroup</code> for mutual exclusion!</li>
+<li><strong>Spinner:</strong> A drop-down menu. You click it, a list appears, you pick one.</li>
+</ul>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>3. Adapters & ListViews (The Bridge)</h3><span class="arrow">▼</span></div><div class="card-body">
+If you have an array of 1000 contacts, how do you show them? You use a <strong>ListView</strong>. But the ListView is dumb — it doesn't know how to read your array. That's where the <strong>Adapter</strong> comes in!<br><br>
+<center><strong>Data (Array/DB) ⇔ ADAPTER ⇔ UI (ListView/Spinner)</strong></center><br>
+The adapter takes data one by one, converts it into a visual View, and feeds it to the ListView.
+<pre>String[] names = {"John", "Mary", "Peter"};
+ArrayAdapter&lt;String&gt; adapter = new ArrayAdapter&lt;&gt;(
+    this, android.R.layout.simple_list_item_1, names);
+myListView.setAdapter(adapter);</pre>
+</div></div>
+</div> <!-- close view-m3 -->
+
+<!-- MODULE 4 TAB -->
+<div id="view-m4" class="tab-content">
+<div class="hero">
+<h2>📕 Module 4: Menus, Fragments & Dialogs</h2>
+<p>Adding advanced features and "mini-apps" inside your app.</p>
+</div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>1. All About Menus</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>1. Options Menu:</strong> The main menu at the top right (three dots). Created using <code>onCreateOptionsMenu()</code> and clicks handled using <code>onOptionsItemSelected()</code>.<br><br>
+<strong>2. Context Menu:</strong> Appears when you LONG PRESS on an item. (Like long-pressing a message to delete it). Registered via <code>registerForContextMenu()</code>.<br><br>
+<strong>3. Popup Menu:</strong> A menu anchored to a specific view. (Like clicking a small down-arrow next to a song).
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>2. Fragments (Mini-Activities)</h3><span class="arrow">▼</span></div><div class="card-body">
+Before tablets, we had one Activity per screen. When tablets got big, the screen felt empty. Google introduced <strong>Fragments</strong>.<br><br>
+A Fragment is a modular, reusable piece of UI that lives INSIDE an Activity. <br>
+Think of the Activity as the <strong>Web Browser</strong>, and Fragments as the <strong>Tabs inside the browser</strong>.<br><br>
+We use <strong>FragmentManager</strong> and <strong>FragmentTransaction</strong> to add, remove, or replace fragments dynamically.
+<pre>FragmentTransaction ft = getFragmentManager().beginTransaction();
+ft.replace(R.id.container, new ProfileFragment());
+ft.commit();</pre>
+<div class="tip-box"><strong>Lifecycle Secret:</strong> Fragments have <code>onCreateView()</code> where you inflate the XML, and <code>onDestroyView()</code>. It relies completely on its host Activity to survive!</div>
+</div></div>
+
+<div class="card"><div class="card-header" onclick="toggle(this)"><h3>3. Pop-ups: Dialogs and Toasts</h3><span class="arrow">▼</span></div><div class="card-body">
+<strong>Toasts</strong><br>
+A fast, temporary message that pops up at the bottom and disappears on its own. Doesn't block the user. Great for "Message Sent!".
+<pre>Toast.makeText(this, "Saved!", Toast.LENGTH_SHORT).show();</pre>
+
+<strong>Dialogs</strong><br>
+A window that pops up, dims the background, and <strong>forces the user to make a choice</strong>. Blocks the rest of the app until dismissed.
+<pre>new AlertDialog.Builder(this)
+    .setTitle("Warning")
+    .setMessage("Delete file?")
+    .setPositiveButton("Yes", null)
+    .show();</pre>
+</div></div>
+</div> <!-- close view-m4 -->
+
+</main>
+
+<script>
+// Toggle cards
+function toggle(el){el.parentElement.classList.toggle('open')}
+
+// Mobile sidebar
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+
+// Tab switcher
+document.querySelectorAll('.tab-link').forEach(a=>{
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    const id=this.getAttribute('href').slice(1);
+    document.querySelectorAll('.tab-content').forEach(x=>x.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.tab-link').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+    if(window.innerWidth<769)toggleSidebar();
+    window.scrollTo(0,0);
+  });
+});
+
+// Countdown timer
+function updateTimer(){
+  const exam=new Date('2026-03-23T09:00:00+05:30');
+  const now=new Date();
+  const diff=exam-now;
+  if(diff<=0){document.getElementById('timer').textContent='Exam Time! 💪';return}
+  const h=Math.floor(diff/36e5);
+  const m=Math.floor((diff%36e5)/6e4);
+  const s=Math.floor((diff%6e4)/1e3);
+  document.getElementById('timer').textContent=`⏰ ${h}h ${m}m ${s}s to exam`;
+  document.getElementById('countdown').textContent=Math.ceil(diff/864e5);
+}
+setInterval(updateTimer,1000);updateTimer();
+
+// Checklist
+const topics=[
+  "Android Platform & History","Software Stack / Architecture","DVM / Dalvik VM","OHA","APK","ADT & SDK",
+  "Emulator & AVD","Activity & Lifecycle (DRAW DIAGRAM!)","Structure of Android App","AndroidManifest.xml",
+  "Fundamental Components (View, Activity, Fragment, Intent, Content Provider, Service)",
+  "String Resources & R.java","Layout Resources","Color & Dimension Resources","Image Resources & Drawables",
+  "String Arrays & Plurals","Content Providers — Architecture & URI","Reading data using URIs & Cursor",
+  "Inserting / Updating / Deleting records","Implementing Content Providers",
+  "Intent — Explicit vs Implicit","ACTION_VIEW, ACTION_PICK, GET_CONTENT","Pending Intent",
+  "Intent Composition (Data URI, Extras, Component)","Intent Resolution Rules",
+  "UI in Code vs XML vs Both","Common Controls (TextView, EditText, AutoComplete)",
+  "Button, ImageButton, ToggleButton","CheckBox & RadioButton","ImageView","Spinner","ListView & Custom ListView",
+  "GridView","Gallery Control","Date & Time Controls","MapView","Adapters (ArrayAdapter, SimpleCursorAdapter)",
+  "LinearLayout","TableLayout","RelativeLayout","FrameLayout","GridLayout",
+  "Styles & Themes","Options Menu & onOptionsItemSelected","Context Menu","Popup Menu",
+  "Submenu & Icon Menu","XML Menu Loading","Dynamic Menus",
+  "Fragment — Structure & Lifecycle","Fragment Transaction & Back Stack","Fragment Manager",
+  "Fragment Communication","Dialog Fragments","Toast",
+  "Action Bar (Tabbed, List, Standard)","SearchView in Action Bar","SQLite Database & CRUD",
+  "Shared Preferences","Service (Local & Remote)","Cursor Navigation"
+];
+
+const container=document.getElementById('checklistContainer');
+const saved=JSON.parse(localStorage.getItem('android_checklist')||'{}');
+topics.forEach((t,i)=>{
+  const div=document.createElement('div');
+  div.className='check-item'+(saved[i]?' done':'');
+  div.innerHTML=`<input type="checkbox" id="ch${i}" ${saved[i]?'checked':''} onchange="toggleCheck(${i},this)"><label for="ch${i}">${t}</label>`;
+  container.appendChild(div);
+});
+
+function toggleCheck(i,cb){
+  const s=JSON.parse(localStorage.getItem('android_checklist')||'{}');
+  s[i]=cb.checked;
+  localStorage.setItem('android_checklist',JSON.stringify(s));
+  cb.parentElement.classList.toggle('done',cb.checked);
+  updateProgress();
+}
+
+function updateProgress(){
+  const s=JSON.parse(localStorage.getItem('android_checklist')||'{}');
+  const done=Object.values(s).filter(Boolean).length;
+  const pct=Math.round(done/topics.length*100);
+  document.getElementById('progressFill').style.width=pct+'%';
+  document.getElementById('progressText').textContent=pct;
+}
+updateProgress();
+
+// Table filter
+function filterTable(q){
+  q=q.toLowerCase();
+  document.querySelectorAll('#pyqTable tbody tr').forEach(r=>{
+    r.style.display=r.textContent.toLowerCase().includes(q)?'':'none';
+  });
+}
+</script>
+</body>
+</html>
